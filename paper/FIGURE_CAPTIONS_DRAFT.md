@@ -13,19 +13,20 @@ for their numbers: a test checks that every number in the LaTeX captions also ap
 
 **Figure 1. One landscape, two readouts.**
 
-- **(a) Setting.** The Stage 7 benchmark:
-  - an RX product state on n qubits with target |0ⁿ⟩ and fidelity F(θ) = ∏ⱼ cos²(θⱼ/2), θⱼ ~ U[−π, π];
-  - the parameter-shift gradient of C = 1 − F with respect to θ_k (k = 0);
-  - the two shifted fidelities are estimated either by a Loschmidt (projector) readout or by an ancilla SWAP test.
+**Setting** (caption text; the figure has no setting panel). The Stage 7 benchmark:
+- an RX product state on n qubits with target |0ⁿ⟩ and fidelity F(θ) = ∏ⱼ cos²(θⱼ/2), θⱼ ~ U[−π, π];
+- the parameter-shift gradient of C = 1 − F with respect to θ_k (k = 0);
+- the two shifted fidelities are estimated either by a Loschmidt (projector) readout or by an ancilla SWAP test.
 
-  Both readouts estimate the same F± and the same exact gradient g. They differ only in the per-shot statistics,
-  F(1 − F) for Loschmidt and 1 − F² for SWAP.
-- **(b) Required shots.** Median log₁₀ of the shots per shifted circuit, M, needed for SNR ≥ 1. The data are 100,000 θ
+Both readouts estimate the same F± and the same exact gradient g. They differ only in the per-shot statistics,
+F(1 − F) for Loschmidt and 1 − F² for SWAP.
+
+- **(a) Required shots.** Median log₁₀ of the shots per shifted circuit, M, needed for SNR ≥ 1. The data are 100,000 θ
   per n, n = 2–20, the same θ for both readouts.
   - Shaded bands are the interquartile range over θ.
   - Lines are the committed least-squares fits: slope 0.606 (Loschmidt) and 1.203 (SWAP) decades per qubit, close to
     log₁₀ 4 and log₁₀ 16.
-- **(c) Slope stability.** For four targets (SNR ≥ 1, SNR ≥ 2, sign accuracy ≥ 0.75, sign accuracy ≥ 0.9), the
+- **(b) Slope stability.** For four targets (SNR ≥ 1, SNR ≥ 2, sign accuracy ≥ 0.75, sign accuracy ≥ 0.9), the
   Stage 7 slope minus its reference (log₁₀ 4 for Loschmidt, log₁₀ 16 for SWAP), in units of 10⁻³ decades per qubit.
   - Thick bars: B3 95% percentile interval over 20 independent seeds of 25,000 θ.
   - Thin bars: the B3 θ-bootstrap 95% CI.
@@ -43,13 +44,16 @@ position (k = 0) and noiseless circuits are shown.
   - The 720 points cover the 16 B1 entangling cells at n = 12, θ at five quantiles of S = F₊ + F₋, and M = 1 to 65,536
     shots per shifted circuit.
   - Colour is log₁₀(M S).
-- **(b) Deviation against M S.** Observed minus predicted. It is positive in every row and falls with M S. For
+- **(b) Deviation against M S.** Observed minus predicted. It is positive in every row and grows with M S. For
   M S ≤ 10⁻² (shaded) the largest deviation is 4.8 × 10⁻⁴.
 - **(c) Population medians.** The median over θ of the same probability on the regenerated Stage 7 RX-product
   population, computed without cancellation (B3 D2), for n = 12–24 and M = 16–65,536.
   - Error bars: B3 95% percentile interval over 20 seeds.
   - Dashed line: (1 + 1/√2)/2 = 0.8536, the population median of the prediction.
   - At n = 20 and the Stage 7 shot counts (M = 64, 1,024, 16,384) the median is 0.8527–0.8530.
+- **(d) Nonzero probability.** The median over θ of the probability that the Loschmidt gradient estimate is nonzero,
+  for the same n, M and symbols as (c). The accuracy in (a)–(c) applies only to this fraction of estimates; the rest
+  are exactly zero.
 
 **Limitation.** The prediction is a limit for M·S → 0. Departures at large M·S, visible at n = 12 for M ≥ 1,024,
 are expected and are not refitted. Panel (a) is exact (no sampling). Panel (c) uses the cancellation-safe values
@@ -65,7 +69,8 @@ The data are slopes of median log₁₀ quantities against n for 17 cells:
 - an RX-RY CZ brickwork ansatz.
 
 The two entangling ansätze are run at depth 2, depth 4 and depth n, with the differentiated parameter in the early,
-middle or late layer, on n = 4–16 (depth 2 and 4) or n = 4–14 (depth n). Each cell uses 10 seeds of 4000 θ per n.
+middle or late layer, on n = 4–16 (depth 2 and 4) or n = 4–14 (depth n). Each entangling cell uses 10 seeds of 4000
+θ per n, and the RX-product arm 10 seeds of 25,000 θ per n.
 Marker shape is the family; marker fill is the depth (hollow: 2, half: 4, filled: n). Error bars are bootstrap 95%
 CIs of the 10-seed mean.
 

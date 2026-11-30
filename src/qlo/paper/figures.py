@@ -61,46 +61,29 @@ def _face(color: str, regime: str):
 # =================================================================================================================
 def fig1():
     st, fits, iv = S.table("stage7_scaling"), S.doc("stage7_fits")["fits"], S.table("b3_stage7_intervals")
-    fig = plt.figure(figsize=(ST.DOUBLE, 10.0 * ST.CM), layout="constrained")
-    gs = fig.add_gridspec(2, 2, height_ratios=[0.5, 1])
-    a = fig.add_subplot(gs[0, :])                       # placeholder until the Figure 1(a) schematic (Shravan) replaces it
-    a.axis("off")
-    ST.panel_label(a, "a", x=0.0, y=0.96)
-    a.text(0.05, 0.97, r"$F(\theta)=\prod_j \cos^2(\theta_j/2)$,  target $|0^n\rangle$;   "
-           r"$F_\pm = F(\theta \pm \frac{\pi}{2} e_k)$,  $g=\partial_k(1-F)=(F_- - F_+)/2$", transform=a.transAxes, va="top", fontsize=9)
-    for x, est, lines in ((0.05, "loschmidt", [r"each shot $\sim$ Bernoulli$(F_\pm)$", r"$\hat g_{\rm LE} = (K_- - K_+)/(2M)$",
-                                              r"per-shot variance of $\hat F$: $F(1-F)$"]),
-                          (0.53, "swap", [r"each shot $\sim$ Bernoulli$((1+F_\pm)/2)$", r"$\hat g_{\rm SW} = (K_- - K_+)/M$",
-                                          r"per-shot variance of $\hat F$: $1-F^2$"])):
-        label, c = ST.EST[est][0], ST.EST[est][1]
-        a.text(x, 0.3, "\n".join([label + " readout"] + lines), transform=a.transAxes, va="center", linespacing=1.35,
-               bbox={"boxstyle": "round,pad=0.4", "fc": "white", "ec": c, "lw": 0.9})
-    panel("1", "a", source="docs/stages/STAGE7.md §4-6 (definitions, no data)", columns="—", filters="—", aggregation="—",
-          ci="—", function="fig1")
-
-    b = fig.add_subplot(gs[1, 0])
+    # The setting (readouts, per-shot statistics) is stated in the caption; the figure holds data panels only.
+    fig, (b, c) = plt.subplots(1, 2, figsize=(ST.DOUBLE, 6.7 * ST.CM), layout="constrained")
     for sc in ("loschmidt", "swap"):
         g = st[st.scheme == sc].sort_values("n")
-        label, c, m, ls, _ = ST.EST[sc]
-        b.fill_between(g.n, g.snr1_log10M_q25, g.snr1_log10M_q75, color=c, alpha=0.18, lw=0)
-        b.plot(g.n, g.snr1_log10M_median, m, color=c, label=label, ms=3.2)
+        label, col, m, ls, _ = ST.EST[sc]
+        b.fill_between(g.n, g.snr1_log10M_q25, g.snr1_log10M_q75, color=col, alpha=0.18, lw=0)
+        b.plot(g.n, g.snr1_log10M_median, m, color=col, label=label, ms=3.2)
         f = fits[f"{sc}_snr1"]
         x = np.array([g.n.min(), g.n.max()], dtype=float)
-        b.plot(x, f["intercept"] + f["slope"] * x, ls, color=c, lw=0.8)
+        b.plot(x, f["intercept"] + f["slope"] * x, ls, color=col, lw=0.8)
         xt = 11.0
-        b.text(xt + 0.4, f["intercept"] + f["slope"] * xt - 0.6, f"slope {f['slope']:.3f}", color=c, ha="left", va="top",
+        b.text(xt + 0.4, f["intercept"] + f["slope"] * xt - 0.6, f"slope {f['slope']:.3f}", color=col, ha="left", va="top",
                bbox={"fc": "white", "ec": "none", "pad": 0.5})
     b.set_xlabel(r"qubits $n$")
     b.set_ylabel(r"median $\log_{10} M$ for SNR $\geq 1$")
     b.set_xticks(range(2, 21, 4))
     b.legend(loc="upper left")
-    ST.panel_label(b, "b")
-    panel("1", "b", source="results/stage7/scaling_summary.csv; results/stage7/scaling_fits.json",
+    ST.panel_label(b, "a")
+    panel("1", "a", source="results/stage7/scaling_summary.csv; results/stage7/scaling_fits.json",
           columns="n, scheme, snr1_log10M_median, snr1_log10M_q25, snr1_log10M_q75; fits.{loschmidt,swap}_snr1.slope/intercept",
           filters="scheme in {loschmidt, swap}; n = 2..20 (100,000 theta per n, k = 0)", aggregation="committed medians and quartiles; committed OLS fit",
           ci="band = interquartile range over theta (not an uncertainty of the median)", function="fig1")
 
-    c = fig.add_subplot(gs[1, 1])
     targets = [("snr1", r"SNR$\geq$1"), ("snr2", r"SNR$\geq$2"), ("dir0.75", r"$P_c\!\geq\!0.75$"), ("dir0.9", r"$P_c\!\geq\!0.9$")]
     p = iv[(iv.fit_range == "primary_2_20") & iv.metric.str.startswith("slope_")].set_index("metric")   # drops the two text summary rows
     p = p[["stage7_estimate", "seed_pct_lo", "seed_pct_hi", "theta_lo", "theta_hi"]].apply(lambda col: col.astype(float))
@@ -122,8 +105,8 @@ def fig1():
     c.set_ylim(-11.5, 15.5)
     c.tick_params(axis="x", top=False)
     c.legend(loc="upper center")
-    ST.panel_label(c, "c")
-    panel("1", "c", source="results/b3_hardening/stage7_interval_check.csv",
+    ST.panel_label(c, "b")
+    panel("1", "b", source="results/b3_hardening/stage7_interval_check.csv",
           columns="fit_range, metric, stage7_estimate, seed_pct_lo, seed_pct_hi, theta_lo, theta_hi",
           filters="fit_range = primary_2_20; metric = slope_{loschmidt,swap}_{snr1,snr2,dir0.75,dir0.9} (the file's two text 'headline range' rows are excluded)",
           aggregation="Stage 7 point slope minus the reference log10 4 (Loschmidt) or log10 16 (SWAP), times 1000",
@@ -147,8 +130,8 @@ def fig2():
         raise ValueError("B1 conditional_sign_summary.error is not observed - predicted")
     if not (d.error > 0).all():
         raise ValueError("Figure 2b plots error on a log axis and needs error > 0 in every row")
-    fig, ax = plt.subplots(1, 3, figsize=(ST.DOUBLE, 6.2 * ST.CM), layout="constrained", gridspec_kw={"wspace": 0.04})
-    a, b, c = ax
+    fig, ax = plt.subplots(2, 2, figsize=(ST.DOUBLE, 11.5 * ST.CM), layout="constrained")
+    (a, b), (c, d4) = ax
     sc = a.scatter(d.predicted, d.p_correct_given_nonzero, c=np.log10(d.M_times_S), s=4, lw=0, cmap="cividis", rasterized=False)
     a.plot([0.5, 1], [0.5, 1], color="k", lw=0.6)
     a.set_xlabel(r"predicted $(1+|r|)/2$")
@@ -192,6 +175,22 @@ def fig2():
           filters="n in {12, 16, 20, 24}; all M = 16..65536 (B3 grid); the caption's range uses n = 20 at the Stage 7 M values (paired_shots)",
           aggregation="median over the regenerated Stage 7 theta population, computed without cancellation (B3 D2); the caption's n = 20 range is stage7_sign_range",
           ci="B3 SEED 95% percentile interval over 20 seeds", function="fig2")
+
+    # (d) How often the Loschmidt estimate is nonzero at all: the conditional accuracy in (c) applies only to these shots.
+    for i, (n, m) in enumerate(marks.items()):
+        g = sl[sl.n == n].sort_values("shots")
+        col = plt.get_cmap("cividis")(i / (len(marks) - 1) * 0.85)
+        d4.loglog(g.shots, 1.0 - g.reference_median_le_p_zero, m + "-", color=col, ms=3, lw=0.8, label=fr"$n={n}$")
+    d4.set_xlabel(r"shots per shifted circuit $M$")
+    d4.set_ylabel(r"median $P(\hat g_{\rm LE} \neq 0)$")
+    d4.set_xlim(c.get_xlim())
+    d4.text(0.97, 0.04, "symbols as in (c)", transform=d4.transAxes, ha="right", va="bottom")
+    ST.panel_label(d4, "d")
+    panel("2", "d", source="results/b3_hardening/sign_law_summary.csv",
+          columns="n, shots, reference_median_le_p_zero",
+          filters="n in {12, 16, 20, 24}; all M = 16..65536 (B3 grid), the same rows as panel (c)",
+          aggregation="1 - committed median over theta of P(g_LE = 0) (median of a monotone transform), reference population",
+          ci="none (the B3 file has no seed interval for P_zero); 1 - P_zero from float64, so the smallest values (about 5e-13) keep 3-4 significant digits", function="fig2")
     return fig
 
 
