@@ -5,16 +5,6 @@ and columns listed. CI = the uncertainty drawn in the panel.
 
 ## Figure 1A
 
-- **Source:** docs/stages/STAGE7.md §4-6 (definitions, no data)
-- **Columns:** —
-- **Filters:** —
-- **Aggregation:** —
-- **CI:** —
-- **Function:** `qlo.paper.figures.fig1`
-- **Output:** `paper/figures/fig1_same_landscape.pdf`
-
-## Figure 1B
-
 - **Source:** results/stage7/scaling_summary.csv; results/stage7/scaling_fits.json
 - **Columns:** n, scheme, snr1_log10M_median, snr1_log10M_q25, snr1_log10M_q75; fits.{loschmidt,swap}_snr1.slope/intercept
 - **Filters:** scheme in {loschmidt, swap}; n = 2..20 (100,000 theta per n, k = 0)
@@ -23,7 +13,7 @@ and columns listed. CI = the uncertainty drawn in the panel.
 - **Function:** `qlo.paper.figures.fig1`
 - **Output:** `paper/figures/fig1_same_landscape.pdf`
 
-## Figure 1C
+## Figure 1B
 
 - **Source:** results/b3_hardening/stage7_interval_check.csv
 - **Columns:** fit_range, metric, stage7_estimate, seed_pct_lo, seed_pct_hi, theta_lo, theta_hi
@@ -60,6 +50,16 @@ and columns listed. CI = the uncertainty drawn in the panel.
 - **Filters:** n in {12, 16, 20, 24}; all M = 16..65536 (B3 grid); the caption's range uses n = 20 at the Stage 7 M values (paired_shots)
 - **Aggregation:** median over the regenerated Stage 7 theta population, computed without cancellation (B3 D2); the caption's n = 20 range is stage7_sign_range
 - **CI:** B3 SEED 95% percentile interval over 20 seeds
+- **Function:** `qlo.paper.figures.fig2`
+- **Output:** `paper/figures/fig2_conditional_sign_law.pdf`
+
+## Figure 2D
+
+- **Source:** results/b3_hardening/sign_law_summary.csv
+- **Columns:** n, shots, reference_median_le_p_zero
+- **Filters:** n in {12, 16, 20, 24}; all M = 16..65536 (B3 grid), the same rows as panel (c)
+- **Aggregation:** 1 - committed median over theta of P(g_LE = 0) (median of a monotone transform), reference population
+- **CI:** none (the B3 file has no seed interval for P_zero); 1 - P_zero from float64, so the smallest values (about 5e-13) keep 3-4 significant digits
 - **Function:** `qlo.paper.figures.fig2`
 - **Output:** `paper/figures/fig2_conditional_sign_law.pdf`
 
