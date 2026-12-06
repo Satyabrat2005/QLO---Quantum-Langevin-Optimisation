@@ -326,6 +326,8 @@ def regime_rows() -> list[dict]:
     COMPUTED = ("computed from results/b1_entangling/{main_table,ratio_identity_validation,conditional_sign_summary}.csv, "
                 "results/b4_noise/{ratio_identity_validation.csv,config.json}, results/b3_hardening/sign_law_summary.csv")
 
+    REVISED_P2 = (None, "manuscript Propositions 2 and 5 as revised after the November 2026 review (not yet mirrored in docs/theory/A2_PROPOSITIONS.md)")
+
     def r(result, math, tested, assumptions, exclusions, *sources):
         R.append(row(result=result, mathematical_scope=math, tested_scope=tested, assumptions=assumptions, known_exclusions=exclusions,
                      source="; ".join([s[1] for s in sources] + [COMPUTED])))
@@ -337,10 +339,14 @@ def regime_rows() -> list[dict]:
     r("Conditional sign law", q(A2, "(1 + |r|)/2 + O(M S)", "asymptotic: P(correct | ĝ_LE ≠ 0) = (1 + |r|)/2 + O(MS) as MS → 0"),
       f"B1: {len(bs)} exact (cell, θ, M) points at n = {', '.join(map(str, sorted(bs.n.unique())))}; B3: n = {sg.n.min()}–{sg.n.max()}, M = {sg.shots.min()}–{sg.shots.max():,}", "independent binomial counts at the two shifts", "not a finite-M equality; departures grow with M·S (n = 12, large M)",
       q(A2, "Let K± ~ Bin(M, F±) be independent"), q(B3D, "This is consistent with the law being an M·A → 0 limit."))
-    r("Slope rule b_SWAP − b_LE = b_S", q(A2, "## 2. Proposition 2 (slope rule in the concentrated regime)", "asymptotic in n under (H1) shift family, (H2) S → 0, (H3) unique medians"),
-      f"B1: {len(mt)} cells, n ≤ 16 (≤ 20 RX); B4 under depolarizing noise", "(H1)–(H3)",
+    # The manuscript's Proposition 2 was revised in November 2026 (Satyabrat's Q12 fix): the slopes now follow from a weaker
+    # assumption, and (H1) and (H3) are kept only for the intercepts. docs/theory/A2_PROPOSITIONS.md still states the
+    # original (H1)-(H3) version, so these two rows cite the proposition by number and name (H1)/(H3) only for the intercepts.
+    r("Slope rule b_SWAP − b_LE = b_S", q(A2, "## 2. Proposition 2 (slope rule in the concentrated regime)",
+                                          "asymptotic in n; the slopes need only the assumption of Proposition 2, and (H1) shift family and (H3) unique medians are needed only for the intercepts"),
+      f"B1: {len(mt)} cells, n ≤ 16 (≤ 20 RX); B4 under depolarizing noise", "Proposition 2 assumption (slopes); (H1) and (H3) only for the intercepts",
       f"finite-n residual ε_gap of {eps.max():.2f}% to {eps.min():.2f}% of b_S in B1; not a finite-n identity",
-      q(A2, "(H1) Shift family."), q(B1D, "## 17. Gap rule test (main B1 equation: b_SWAP − b_LE = b_S)"))
+      q(A2, "(H1) Shift family."), q(B1D, "## 17. Gap rule test (main B1 equation: b_SWAP − b_LE = b_S)"), REVISED_P2)
     r("Exponent doubling", q(A2, "If b_r = 0, the ratio equals 2.", "b_SW/b_LE = (2b_S + 2b_r)/(b_S + 2b_r); equals 2 only if b_r = 0"),
       f"B1: |b_r| ≤ {mt.b_r.abs().max():.4f} in every tested cell; ratio {mt.ratio_obs.min():.3f}–{mt.ratio_obs.max():.3f}", "Proposition 2 hypotheses; b_S > 0", "b_r > 0 gives a ratio between 1 and 2 (e.g. global depolarizing noise)",
       q(A2, "If b_r > 0, it lies strictly between 1 and 2."), q(B1D, "## 18. Exponent-doubling conditions"))
@@ -358,10 +364,10 @@ def regime_rows() -> list[dict]:
     r("Destructive SWAP equivalence", ("identical outcome statistics to the ancilla SWAP test (exact model)", q(A2, "The ancilla and destructive (Bell-basis) SWAP tests have identical outcome statistics (B2 §5).")[1]),
       "B2: circuit validation; required shots on the Stage 7 population", "pure target copy; ±1 product-of-parities readout", "hardware depth/noise differences not assessed",
       q(A2, "The ancilla and destructive (Bell-basis) SWAP tests have identical outcome statistics (B2 §5)."), q(B2D, "## 6. Destructive SWAP validation"))
-    r("Global depolarizing result", q(A2, "ρ' = q ρ + (1 − q) I/d,   q = (1 − p)^L.", "exact overlay F' = qF + (1 − q)/2ⁿ for global depolarizing after each layer; asymptotic exponents under (H1)"),
+    r("Global depolarizing result", q(A2, "ρ' = q ρ + (1 − q) I/d,   q = (1 − p)^L.", "exact overlay F' = qF + (1 − q)/2ⁿ for global depolarizing after each layer; asymptotic exponents under the assumptions that Proposition 5 states for each case"),
       f"B4: RX product (L = 1) and {len(ent)} B1 cells, p = {min(gp):g} to {max(gp):g}", "noise acts on the trial state only; the SWAP target copy and readout are ideal",
       "fixed-depth entangling cells are pre-asymptotic at n ≤ 16; other channels untested",
-      q(B4D, "Noise acts on the trial state. The SWAP target copy is ideal"), q(B4D, "The asymptotic fixed-depth entangling exponents."))
+      q(B4D, "Noise acts on the trial state. The SWAP target copy is ideal"), q(B4D, "The asymptotic fixed-depth entangling exponents."), REVISED_P2)
     r("Local depolarizing result", q(A2, "## 7. Proposition 6 (local depolarizing on the product circuit) — prediction for B4", "exact only for the RX product circuit (state stays a product)"),
       f"B4: RX product, p = {', '.join(f'{p:g}' for p in lp)}", "single-qubit depolarizing after every rotation; ideal readout",
       "local depolarizing on entangling circuits is NOT tested (needs density-matrix simulation)", q(B4D, "Local depolarizing on entangling circuits. That needs density-matrix simulation"))

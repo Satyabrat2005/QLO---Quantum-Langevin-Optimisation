@@ -10,8 +10,9 @@
 \label{sec:results-b1}
 
 The shot-ratio identity $M_{\mathrm{SWAP}}/M_{\mathrm{LE}} = (2-Q)/(S-Q)$ should hold for every parameter setting
-on every circuit, and the exponent gap $b_{\mathrm{SWAP}} - b_{\mathrm{LE}}$ should equal $b_S$ whenever
-$b_r \approx 0$. We tested both statements on 17 cells (figure~\ref{fig:b1}): the RX-product benchmark ($n = 2$--$20$) and two
+on every circuit. The slope rule predicts that the exponent gap $b_{\mathrm{SWAP}} - b_{\mathrm{LE}}$ equals $b_S$
+whatever the value of $b_r$; only the doubling of the exponent, $b_{\mathrm{SWAP}}/b_{\mathrm{LE}} = 2$, also needs
+$b_r = 0$. We tested these statements on 17 cells (figure~\ref{fig:b1}): the RX-product benchmark ($n = 2$--$20$) and two
 entangling families, a hardware-efficient ring ansatz~\cite{kandala2017} and an RX--RY brickwork with CZ gates, each at depth 2, 4 and
 $n$, with the differentiated parameter in the early, middle or late layer ($n = 4$--$16$, or $4$--$14$ at depth $n$).
 Each entangling cell uses 10 seeds of 4000 parameter settings per $n$, and the RX-product arm 10 seeds of 25\,000;

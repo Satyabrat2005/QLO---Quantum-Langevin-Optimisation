@@ -1,0 +1,15 @@
+token,kind,source,locator,what
+0.070,text,docs/stages/STAGE7.md,Plain Φ(SNR) is off by up to 0.070,"Phi(SNR) overestimate of P_correct at M = 16 (ignores ties)"
+1.3,text,docs/stages/STAGE7.md,matches exact SWAP P_correct to ≤ 1.3e-3 at M = 16,"continuity-corrected normal vs exact SWAP P_correct, M = 16 (also 1.3e-4 decades at the hand-over, next rows)"
+1.3,text,docs/stages/STAGE7.md,(10^3.4–10^5.6 shots) it matches exact integer inversion to ≤ 1.3e-4 decades,SWAP normal inversion vs exact at the hand-over
+3.4,text,docs/stages/STAGE7.md,(10^3.4–10^5.6 shots) it matches exact integer inversion to ≤ 1.3e-4 decades,hand-over range low end
+5.6,text,docs/stages/STAGE7.md,(10^3.4–10^5.6 shots) it matches exact integer inversion to ≤ 1.3e-4 decades,hand-over range high end
+1.1,text,docs/b3/B3_STATISTICAL_HARDENING.md,1.1e-4 / 1.2e-5 / 1.2e-6 / 9.4e-8 decades at 10^3.5 / 10^4.5 / 10^5.5 / 10^6.5 shots,B3 normal-inversion error at 10^3.5 shots (q = 0.75)
+3.5,text,docs/b3/B3_STATISTICAL_HARDENING.md,1.1e-4 / 1.2e-5 / 1.2e-6 / 9.4e-8 decades at 10^3.5 / 10^4.5 / 10^5.5 / 10^6.5 shots,B3 check budget (low)
+9.4,text,docs/b3/B3_STATISTICAL_HARDENING.md,1.1e-4 / 1.2e-5 / 1.2e-6 / 9.4e-8 decades at 10^3.5 / 10^4.5 / 10^5.5 / 10^6.5 shots,B3 normal-inversion error at 10^6.5 shots (q = 0.75)
+6.5,text,docs/b3/B3_STATISTICAL_HARDENING.md,1.1e-4 / 1.2e-5 / 1.2e-6 / 9.4e-8 decades at 10^3.5 / 10^4.5 / 10^5.5 / 10^6.5 shots,B3 check budget (high)
+0.75,text,docs/b3/B3_STATISTICAL_HARDENING.md,10^6.5 shots for q = 0.75,sign target q for the quoted fractions and errors
+0.40,csv,results/stage7/scaling_summary.csv,scheme == 'loschmidt'|dir0.75_frac_skellam|min|2|100,smallest Skellam fraction (percent) over n and both sign targets
+0.85,csv,results/stage7/scaling_summary.csv,scheme == 'loschmidt'|dir0.9_frac_skellam|max|2|100,largest Skellam fraction (percent) over n and both sign targets
+0.004,text,docs/stages/STAGE7.md,validated against exact in Stage 6 (≤ 0.004 decades for n ≥ 12),Skellam vs exact budget for n >= 12 (Stage 6 subsample)
+0.30,text,docs/stages/STAGE6.md,(up to 0.30 decades at n = 2,Skellam vs exact budget at n = 2
