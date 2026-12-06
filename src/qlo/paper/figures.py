@@ -61,7 +61,8 @@ def _face(color: str, regime: str):
 # =================================================================================================================
 def fig1():
     st, fits, iv = S.table("stage7_scaling"), S.doc("stage7_fits")["fits"], S.table("b3_stage7_intervals")
-    # The setting (readouts, per-shot statistics) is stated in the caption; the figure holds data panels only.
+    # Panel (a) of the manuscript figure is the circuit schematic, drawn in LaTeX (quantikz) in drafts/figures.tex.
+    # This PDF holds the two data panels, so they keep the letters (b) and (c).
     fig, (b, c) = plt.subplots(1, 2, figsize=(ST.DOUBLE, 6.7 * ST.CM), layout="constrained")
     for sc in ("loschmidt", "swap"):
         g = st[st.scheme == sc].sort_values("n")
@@ -78,8 +79,8 @@ def fig1():
     b.set_ylabel(r"median $\log_{10} M$ for SNR $\geq 1$")
     b.set_xticks(range(2, 21, 4))
     b.legend(loc="upper left")
-    ST.panel_label(b, "a")
-    panel("1", "a", source="results/stage7/scaling_summary.csv; results/stage7/scaling_fits.json",
+    ST.panel_label(b, "b")
+    panel("1", "b", source="results/stage7/scaling_summary.csv; results/stage7/scaling_fits.json",
           columns="n, scheme, snr1_log10M_median, snr1_log10M_q25, snr1_log10M_q75; fits.{loschmidt,swap}_snr1.slope/intercept",
           filters="scheme in {loschmidt, swap}; n = 2..20 (100,000 theta per n, k = 0)", aggregation="committed medians and quartiles; committed OLS fit",
           ci="band = interquartile range over theta (not an uncertainty of the median)", function="fig1")
@@ -105,8 +106,8 @@ def fig1():
     c.set_ylim(-11.5, 15.5)
     c.tick_params(axis="x", top=False)
     c.legend(loc="upper center")
-    ST.panel_label(c, "b")
-    panel("1", "b", source="results/b3_hardening/stage7_interval_check.csv",
+    ST.panel_label(c, "c")
+    panel("1", "c", source="results/b3_hardening/stage7_interval_check.csv",
           columns="fit_range, metric, stage7_estimate, seed_pct_lo, seed_pct_hi, theta_lo, theta_hi",
           filters="fit_range = primary_2_20; metric = slope_{loschmidt,swap}_{snr1,snr2,dir0.75,dir0.9} (the file's two text 'headline range' rows are excluded)",
           aggregation="Stage 7 point slope minus the reference log10 4 (Loschmidt) or log10 16 (SWAP), times 1000",
