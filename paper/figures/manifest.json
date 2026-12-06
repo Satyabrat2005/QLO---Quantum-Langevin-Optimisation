@@ -1,7 +1,7 @@
 {
   "entrypoint": "python -m qlo.paper.figures",
-  "git_commit": "e305cf442354bccbaccab614aaff0358374f1f74",
-  "generated_utc": "2026-11-30T06:00:41Z",
+  "git_commit": "d17c29cfff47ad93b189eeeb07d98957ab357cb5+dirty",
+  "generated_utc": "2026-12-06T23:26:14Z",
   "figures": [
     {
       "name": "fig1_same_landscape",
@@ -9,16 +9,16 @@
       "files": [
         {
           "filename": "fig1_same_landscape.pdf",
-          "sha256": "e5a4d1c469010289b1ce5f9af0cb96d1bae8e5faf12dc6e67fd508b66ae0a1a3"
+          "sha256": "b7874b92d54e13eb2a7289431a424d6583c1db3980a497adf5221150067df572"
         },
         {
           "filename": "png/fig1_same_landscape.png",
-          "sha256": "8c01b99462492638d25b81b8db261b893457aa5cf709f3b013efde551fd49549"
+          "sha256": "ded15c0459adcd664d4a465313ca23247ee2311e3bfdf0ac1fe9cf66c913bd58"
         }
       ],
       "panels": [
-        "a",
-        "b"
+        "b",
+        "c"
       ],
       "sources": [
         {

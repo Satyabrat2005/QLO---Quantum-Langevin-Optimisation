@@ -268,6 +268,44 @@
         "title": "SWAP test and Hong-Ou-Mandel effect are equivalent",
         "source": "case only: the Crossref record lowercases the small-caps SWAP that APS prints"
       }
+    },
+    {
+      "key": "sweke2020",
+      "doi": "10.22331/q-2020-08-31-314",
+      "arxiv": "1910.01155",
+      "role": "manuscript introduction: finite-shot gradient descent (Shravan's extra.bib, 24 November 2026, from the project's Literature Review document)",
+      "cited_by": [
+        "manuscript Section 1"
+      ]
+    },
+    {
+      "key": "holmes2022",
+      "doi": "10.1103/PRXQuantum.3.010313",
+      "arxiv": "2101.02138",
+      "role": "manuscript introduction: barren-plateau background (Shravan's extra.bib, 24 November 2026, from the project's Literature Review document)",
+      "cited_by": [
+        "manuscript Section 1"
+      ],
+      "supplement": {
+        "title": "Connecting ansatz expressibility to gradient magnitudes and barren plateaus",
+        "source": "case only: sentence case, as for the other entries (the arXiv record uses it)"
+      }
+    },
+    {
+      "key": "mandt2017",
+      "arxiv": "1704.04289",
+      "role": "manuscript introduction: SGD as approximate Bayesian inference (Shravan's extra.bib, 24 November 2026, from the project's Literature Review document)",
+      "cited_by": [
+        "manuscript Section 1"
+      ],
+      "supplement": {
+        "journal": "Journal of Machine Learning Research",
+        "volume": "18",
+        "pages": "1-35",
+        "title": "Stochastic gradient descent as approximate Bayesian inference",
+        "source": "journal, volume and pages from the arXiv journal_ref of 1704.04289 (each value occurs verbatim in it, checked by tools/build_bib.py); title: case only, sentence case as for the other entries"
+      },
+      "version_note": "published in the Journal of Machine Learning Research 18 (2017) 1-35, which issues no DOIs; journal, volume and pages come from the arXiv journal_ref"
     }
   ]
 }

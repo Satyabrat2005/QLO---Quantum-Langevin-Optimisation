@@ -4,14 +4,15 @@
 % Notation as in Section 2: S = F_+ + F_-, Delta = F_- - F_+, r = Delta/S, Q = F_+^2 + F_-^2, M shots per shift.
 
 \paragraph{Exact and approximate required shots.} The SNR targets have a closed form for both estimators, rounded
-up to an integer budget, and the nonzero target is solved exactly, so neither uses an approximation. The slope
-fits of B1, B2 and B4 use the SNR target only. The sign targets, $P_{\mathrm{correct}} \ge q$, are found by integer
+up to an integer budget, so they use no approximation. The slope fits of
+sections~\ref{sec:results-b1}, \ref{sec:results-b2} and \ref{sec:results-b4} use the SNR target only. The sign
+targets, $P_{\mathrm{correct}} \ge q$, are found by integer
 bisection on the exact distribution of the difference of the two binomial counts. We do not use
 $P_{\mathrm{correct}} \approx \Phi(\mathrm{SNR})$ for them: it ignores the probability of a tie and overestimates
 $P_{\mathrm{correct}}$ by up to 0.070 at $M = 16$. Exact bisection is replaced by an approximation in two places only.
 
 \paragraph{Normal approximation (SWAP sign targets).} When the normal estimate of the SWAP budget exceeds $10^4$ shots,
-we solve the continuity-corrected normal approximation
+we solve the continuity-corrected normal approximation, with $\Phi$ the standard normal distribution function,
 \begin{equation}
   \Phi\!\left(\frac{M|\Delta| - 1}{\sqrt{M(2-Q)}}\right) = q
 \end{equation}

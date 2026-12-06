@@ -13,20 +13,21 @@ for their numbers: a test checks that every number in the LaTeX captions also ap
 
 **Figure 1. One landscape, two readouts.**
 
-**Setting** (caption text; the figure has no setting panel). The Stage 7 benchmark:
-- an RX product state on n qubits with target |0ⁿ⟩ and fidelity F(θ) = ∏ⱼ cos²(θⱼ/2), θⱼ ~ U[−π, π];
-- the parameter-shift gradient of C = 1 − F with respect to θ_k (k = 0);
-- the two shifted fidelities are estimated either by a Loschmidt (projector) readout or by an ancilla SWAP test.
+- **(a) Readouts.** A circuit schematic, drawn in LaTeX (quantikz) in the manuscript, not in the PDF. The two readouts
+  of the same shifted fidelity F± = F(θ ± (π/2) e_k):
+  - the Loschmidt echo applies the inverse of the target preparation V and tests for 0ⁿ;
+  - the SWAP test compares the trial state with a copy of the target.
+  - Both give unbiased estimates of the same gradient g = (F₋ − F₊)/2. They differ only in the per-shot statistics,
+    F(1 − F) for Loschmidt and 1 − F² for SWAP.
 
-Both readouts estimate the same F± and the same exact gradient g. They differ only in the per-shot statistics,
-F(1 − F) for Loschmidt and 1 − F² for SWAP.
+Panels (b) and (c) use the RX-product benchmark: F(θ) = ∏ⱼ cos²(θⱼ/2) with θⱼ ~ U[−π, π], target |0ⁿ⟩ and k = 0.
 
-- **(a) Required shots.** Median log₁₀ of the shots per shifted circuit, M, needed for SNR ≥ 1. The data are 100,000 θ
+- **(b) Required shots.** Median log₁₀ of the shots per shifted circuit, M, needed for SNR ≥ 1. The data are 100,000 θ
   per n, n = 2–20, the same θ for both readouts.
   - Shaded bands are the interquartile range over θ.
   - Lines are the committed least-squares fits: slope 0.606 (Loschmidt) and 1.203 (SWAP) decades per qubit, close to
     log₁₀ 4 and log₁₀ 16.
-- **(b) Slope stability.** For four targets (SNR ≥ 1, SNR ≥ 2, sign accuracy ≥ 0.75, sign accuracy ≥ 0.9), the
+- **(c) Slope stability.** For four targets (SNR ≥ 1, SNR ≥ 2, sign accuracy ≥ 0.75, sign accuracy ≥ 0.9), the
   Stage 7 slope minus its reference (log₁₀ 4 for Loschmidt, log₁₀ 16 for SWAP), in units of 10⁻³ decades per qubit.
   - Thick bars: B3 95% percentile interval over 20 independent seeds of 25,000 θ.
   - Thin bars: the B3 θ-bootstrap 95% CI.
@@ -70,7 +71,7 @@ The data are slopes of median log₁₀ quantities against n for 17 cells:
 
 The two entangling ansätze are run at depth 2, depth 4 and depth n, with the differentiated parameter in the early,
 middle or late layer, on n = 4–16 (depth 2 and 4) or n = 4–14 (depth n). Each entangling cell uses 10 seeds of 4000
-θ per n, and the RX-product arm 10 seeds of 25,000 θ per n.
+θ per n; the RX-product arm uses 10 seeds of 25,000.
 Marker shape is the family; marker fill is the depth (hollow: 2, half: 4, filled: n). Error bars are bootstrap 95%
 CIs of the 10-seed mean.
 

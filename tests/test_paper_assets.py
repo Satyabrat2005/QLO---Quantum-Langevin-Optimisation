@@ -211,7 +211,7 @@ def test_bib_uses_b5_reviewed_versions_and_flags_unresolved():
     assert esa["author"] == "Fang, Wang and Wang, Qisheng" and esa["doi"] == "10.4230/LIPIcs.ESA.2025.4" and esa["eprint"] == "2506.23650"
     assert esa["volume"] == "351" and esa["pages"] == "4:1--4:12" and entries["fang2025"]["type"] == "inproceedings"
     assert "## Unresolved metadata\n\nNone." in audit and "## Resolved citations" in audit and "wangfang2025" not in entries
-    assert re.search(r"\| entries in `references.bib` \| 27 \|", audit)
+    assert re.search(r"\| entries in `references.bib` \| 30 \|", audit)
 
 
 # manuscript figure environments -------------------------------------------------------------------------------------------
@@ -232,5 +232,6 @@ def test_manuscript_caption_numbers_come_from_the_reviewed_draft():
     live = "\n".join(l for l in tex.splitlines() if not l.lstrip().startswith("%"))
     draft = (ROOT / "paper" / "FIGURE_CAPTIONS_DRAFT.md").read_text(encoding="utf-8")
     live = re.sub(r"(?<=\d)\\,(?=\d{3})", ",", live)                    # IOP thin-space separators count as grouped numbers
+    live = re.sub(r"\\begin\{quantikz\}.*?\\end\{quantikz\}", "", live, flags=re.S)   # Figure 1(a) schematic: layout options only
     missing = set(NUMBER.findall(live)) - set(NUMBER.findall(draft))
     assert not missing, f"caption numbers not in FIGURE_CAPTIONS_DRAFT.md: {sorted(missing)}"

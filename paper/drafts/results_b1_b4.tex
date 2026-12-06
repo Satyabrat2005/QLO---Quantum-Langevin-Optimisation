@@ -10,9 +10,8 @@
 \label{sec:results-b1}
 
 The shot-ratio identity $M_{\mathrm{SWAP}}/M_{\mathrm{LE}} = (2-Q)/(S-Q)$ should hold for every parameter setting
-on every circuit. The slope rule predicts that the exponent gap $b_{\mathrm{SWAP}} - b_{\mathrm{LE}}$ equals $b_S$
-whatever the value of $b_r$; only the doubling of the exponent, $b_{\mathrm{SWAP}}/b_{\mathrm{LE}} = 2$, also needs
-$b_r = 0$. We tested these statements on 17 cells (figure~\ref{fig:b1}): the RX-product benchmark ($n = 2$--$20$) and two
+on every circuit, and the exponent gap $b_{\mathrm{SWAP}} - b_{\mathrm{LE}}$ should equal $b_S$, with the exponent ratio close to 2
+whenever $b_r \approx 0$. We tested both statements on 17 cells (figure~\ref{fig:b1}): the RX-product benchmark ($n = 2$--$20$) and two
 entangling families, a hardware-efficient ring ansatz~\cite{kandala2017} and an RX--RY brickwork with CZ gates, each at depth 2, 4 and
 $n$, with the differentiated parameter in the early, middle or late layer ($n = 4$--$16$, or $4$--$14$ at depth $n$).
 Each entangling cell uses 10 seeds of 4000 parameter settings per $n$, and the RX-product arm 10 seeds of 25\,000;
@@ -51,7 +50,7 @@ $n \le 16$. Each entangling-cell fit uses 6 or 7 values of $n$.
 The RX-product shot exponents, 0.6059 for Loschmidt and 1.2025 for SWAP at SNR $\ge 1$, come from a single population
 of 100\,000 parameter settings per $n$. To see how much they depend on that draw, we regenerated the benchmark with 20
 independent seeds of 25\,000 parameter settings ($n = 2$--$20$) and
-report the seed mean with its 95\% percentile interval over seeds (figure~\ref{fig:landscape}(b)). For SNR $\ge 1$ the
+report the seed mean with its 95\% percentile interval over seeds (figure~\ref{fig:landscape}(c)). For SNR $\ge 1$ the
 Loschmidt slope is 0.6053 $[0.6034, 0.6070]$ (seed standard deviation, SD, 0.0010) and the SWAP slope is 1.2014 $[1.1985, 1.2050]$
 (seed SD 0.0019); every seed has $R^2 \ge 0.9998$. The single-population values lie inside these intervals, as do
 those of all ten fitted targets. They are not at the centre of the spread: nine of the ten lie just

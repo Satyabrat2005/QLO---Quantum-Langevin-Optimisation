@@ -1,5 +1,5 @@
 {
- "retrieved_utc": "2026-11-22",
+ "retrieved_utc": "2026-12-06",
  "crossref": {
   "10.1038/nature23879": {
    "doi": "10.1038/nature23879",
@@ -512,6 +512,45 @@
    "publisher": "American Mathematical Society",
    "url": "https://api.crossref.org/works/10.1090/conm/305/05215"
   },
+  "10.1103/PRXQuantum.3.010313": {
+   "doi": "10.1103/prxquantum.3.010313",
+   "type": "journal-article",
+   "title": "Connecting Ansatz Expressibility to Gradient Magnitudes and Barren Plateaus",
+   "container_title": "PRX Quantum",
+   "volume": "3",
+   "article_number": "010313",
+   "page": null,
+   "issued": [
+    2022,
+    1,
+    24
+   ],
+   "authors": [
+    {
+     "given": "Zoë",
+     "family": "Holmes",
+     "name": null
+    },
+    {
+     "given": "Kunal",
+     "family": "Sharma",
+     "name": null
+    },
+    {
+     "given": "M.",
+     "family": "Cerezo",
+     "name": null
+    },
+    {
+     "given": "Patrick J.",
+     "family": "Coles",
+     "name": null
+    }
+   ],
+   "editors": [],
+   "publisher": "American Physical Society (APS)",
+   "url": "https://api.crossref.org/works/10.1103/PRXQuantum.3.010313"
+  },
   "10.1103/PhysRevA.103.012405": {
    "doi": "10.1103/physreva.103.012405",
    "type": "journal-article",
@@ -788,6 +827,60 @@
    "publisher": "Society for Industrial and Applied Mathematics",
    "url": "https://api.crossref.org/works/10.1137/1.9781611975482.87"
   },
+  "10.22331/q-2020-08-31-314": {
+   "doi": "10.22331/q-2020-08-31-314",
+   "type": "journal-article",
+   "title": "Stochastic gradient descent for hybrid quantum-classical optimization",
+   "container_title": "Quantum",
+   "volume": "4",
+   "article_number": "314",
+   "page": "314",
+   "issued": [
+    2020,
+    8,
+    31
+   ],
+   "authors": [
+    {
+     "given": "Ryan",
+     "family": "Sweke",
+     "name": null
+    },
+    {
+     "given": "Frederik",
+     "family": "Wilde",
+     "name": null
+    },
+    {
+     "given": "Johannes",
+     "family": "Meyer",
+     "name": null
+    },
+    {
+     "given": "Maria",
+     "family": "Schuld",
+     "name": null
+    },
+    {
+     "given": "Paul K.",
+     "family": "Faehrmann",
+     "name": null
+    },
+    {
+     "given": "Barthélémy",
+     "family": "Meynard-Piganeau",
+     "name": null
+    },
+    {
+     "given": "Jens",
+     "family": "Eisert",
+     "name": null
+    }
+   ],
+   "editors": [],
+   "publisher": "Verein zur Forderung des Open Access Publizierens in den Quantenwissenschaften",
+   "url": "https://api.crossref.org/works/10.22331/q-2020-08-31-314"
+  },
   "10.22331/q-2021-10-05-558": {
    "doi": "10.22331/q-2021-10-05-558",
    "type": "journal-article",
@@ -1054,6 +1147,23 @@
    "doi": null,
    "url": "https://arxiv.org/abs/2609.14424"
   },
+  "2101.02138": {
+   "id": "2101.02138",
+   "latest_version": "2101.02138v2",
+   "title": "Connecting ansatz expressibility to gradient magnitudes and barren plateaus",
+   "authors": [
+    "Zoë Holmes",
+    "Kunal Sharma",
+    "M. Cerezo",
+    "Patrick J. Coles"
+   ],
+   "published": "2021-01-06",
+   "updated": "2022-03-29",
+   "primary_category": "quant-ph",
+   "journal_ref": "PRX Quantum 3, 010313, Published 24 January 2022",
+   "doi": "10.1103/PRXQuantum.3.010313",
+   "url": "https://arxiv.org/abs/2101.02138"
+  },
   "2203.00031": {
    "id": "2203.00031",
    "latest_version": "2203.00031v2",
@@ -1160,6 +1270,22 @@
    "doi": "10.1038/s41467-021-27045-6",
    "url": "https://arxiv.org/abs/2007.14384"
   },
+  "1704.04289": {
+   "id": "1704.04289",
+   "latest_version": "1704.04289v2",
+   "title": "Stochastic Gradient Descent as Approximate Bayesian Inference",
+   "authors": [
+    "Stephan Mandt",
+    "Matthew D. Hoffman",
+    "David M. Blei"
+   ],
+   "published": "2017-04-13",
+   "updated": "2018-01-19",
+   "primary_category": "stat.ML",
+   "journal_ref": "Journal of Machine Learning Research 18 (2017) 1-35",
+   "doi": null,
+   "url": "https://arxiv.org/abs/1704.04289"
+  },
   "quant-ph/0005055": {
    "id": "quant-ph/0005055",
    "latest_version": "quant-ph/0005055v1",
@@ -1226,6 +1352,26 @@
    "journal_ref": "Phys. Rev. A 107, 042421 (2023)",
    "doi": "10.1103/PhysRevA.107.042421",
    "url": "https://arxiv.org/abs/2206.12643"
+  },
+  "1910.01155": {
+   "id": "1910.01155",
+   "latest_version": "1910.01155v3",
+   "title": "Stochastic gradient descent for hybrid quantum-classical optimization",
+   "authors": [
+    "Ryan Sweke",
+    "Frederik Wilde",
+    "Johannes Meyer",
+    "Maria Schuld",
+    "Paul K. Faehrmann",
+    "Barthélémy Meynard-Piganeau",
+    "Jens Eisert"
+   ],
+   "published": "2019-10-02",
+   "updated": "2021-01-20",
+   "primary_category": "quant-ph",
+   "journal_ref": "Quantum 4, 314 (2020)",
+   "doi": "10.22331/q-2020-08-31-314",
+   "url": "https://arxiv.org/abs/1910.01155"
   },
   "2001.00550": {
    "id": "2001.00550",
