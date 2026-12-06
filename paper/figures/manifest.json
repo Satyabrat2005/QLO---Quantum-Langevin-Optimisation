@@ -1,7 +1,7 @@
 {
   "entrypoint": "python -m qlo.paper.figures",
-  "git_commit": "6961c7639f6df385fa40a893877bf92e8d2e76c4",
-  "generated_utc": "2026-11-22T17:21:56Z",
+  "git_commit": "e305cf442354bccbaccab614aaff0358374f1f74",
+  "generated_utc": "2026-11-30T06:00:41Z",
   "figures": [
     {
       "name": "fig1_same_landscape",
@@ -9,17 +9,16 @@
       "files": [
         {
           "filename": "fig1_same_landscape.pdf",
-          "sha256": "109f1e061678aed9dce0061c9f71b2e7be7672fe226ccd7c5d1ad4b914d9ef17"
+          "sha256": "e5a4d1c469010289b1ce5f9af0cb96d1bae8e5faf12dc6e67fd508b66ae0a1a3"
         },
         {
           "filename": "png/fig1_same_landscape.png",
-          "sha256": "e0fb7bfb2ff9b613ebafeedcd9de4b6dd88aee199f18b4093f7faa1d75b9dffd"
+          "sha256": "8c01b99462492638d25b81b8db261b893457aa5cf709f3b013efde551fd49549"
         }
       ],
       "panels": [
         "a",
-        "b",
-        "c"
+        "b"
       ],
       "sources": [
         {
@@ -42,17 +41,18 @@
       "files": [
         {
           "filename": "fig2_conditional_sign_law.pdf",
-          "sha256": "de4198fd796ab9311cacb878bbdde0854d67e6a1f6df2bb2e0628b622d122893"
+          "sha256": "070d2cf7823d21b3214e4c29727faf6ec8aa968d50c5287de47662e7b220ac41"
         },
         {
           "filename": "png/fig2_conditional_sign_law.png",
-          "sha256": "54dbee2d5e75aa4988870d72e495de26d2ffadb795e04313d49bd99c49011fe6"
+          "sha256": "de194680f3b1c8d107d9eca43a2c613e8b8656b39c411afa6e4613491376fa51"
         }
       ],
       "panels": [
         "a",
         "b",
-        "c"
+        "c",
+        "d"
       ],
       "sources": [
         {

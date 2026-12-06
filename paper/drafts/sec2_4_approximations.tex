@@ -1,0 +1,33 @@
+% Section 2.4 addition: where the normal and Skellam approximations are used and how they were validated
+% (Shravan's task list of 25 November 2026). Written with AI assistance (Claude); Dhruv checks every number against
+% sec2_4_approximations_numbers.csv, which tests/test_results_draft.py traces to committed files.
+% Notation as in Section 2: S = F_+ + F_-, Delta = F_- - F_+, r = Delta/S, Q = F_+^2 + F_-^2, M shots per shift.
+
+\paragraph{Exact and approximate required shots.} The SNR targets have a closed form for both estimators, rounded
+up to an integer budget, and the nonzero target is solved exactly, so neither uses an approximation. The slope
+fits of B1, B2 and B4 use the SNR target only. The sign targets, $P_{\mathrm{correct}} \ge q$, are found by integer
+bisection on the exact distribution of the difference of the two binomial counts. We do not use
+$P_{\mathrm{correct}} \approx \Phi(\mathrm{SNR})$ for them: it ignores the probability of a tie and overestimates
+$P_{\mathrm{correct}}$ by up to 0.070 at $M = 16$. Exact bisection is replaced by an approximation in two places only.
+
+\paragraph{Normal approximation (SWAP sign targets).} When the normal estimate of the SWAP budget exceeds $10^4$ shots,
+we solve the continuity-corrected normal approximation
+\begin{equation}
+  \Phi\!\left(\frac{M|\Delta| - 1}{\sqrt{M(2-Q)}}\right) = q
+\end{equation}
+for $\sqrt{M}$ in closed form, using $\Delta$ itself rather than the difference of the two shifted
+probabilities, which loses precision at large $n$. This applies to 10\% of parameter settings at $n = 2$ and to
+all of them at $n = 20$ (for $q = 0.75$). At the probability level the approximation matches the exact SWAP
+$P_{\mathrm{correct}}$ to within $1.3\times10^{-3}$ at $M = 16$ and $7\times10^{-5}$ for $M \ge 256$. For the
+budgets, it agrees with exact integer inversion to $1.3\times10^{-4}$ decades at the hand-over
+($10^{3.4}$--$10^{5.6}$ shots). A separate check at fixed budgets found errors of $1.1\times10^{-4}$ decades at
+$10^{3.5}$ shots falling to $9.4\times10^{-8}$ decades at $10^{6.5}$ shots, about tenfold per decade. Budgets
+far beyond $10^{6.5}$ shots, such as the typical SWAP budgets at $n = 20$, cannot be checked exactly; there we rely
+on this trend.
+
+\paragraph{Skellam limit (Loschmidt sign targets).} When the normal estimate of the budget gives $MS > 10^4$, that is
+$|r| < z_q/100$ with $z_q$ the standard normal quantile, we treat the two counts as independent Poisson variables with means $MF_\pm$, so their difference is Skellam
+distributed. The limit is exact as $F_\pm \to 0$ at fixed $MF_\pm$. It applies to 0.40--0.85\% of parameter
+settings at each $n$. These settings are not solved exactly, so we checked the limit on a random subsample of 400
+settings per $n$ for which exact bisection was run. There the Skellam budget differs from the exact one by at most
+0.004 decades for $n \ge 12$. At $n = 2$, where $F_\pm$ is not small, the difference reaches 0.30 decades.

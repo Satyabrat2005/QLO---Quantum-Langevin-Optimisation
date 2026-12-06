@@ -9,18 +9,17 @@
 \begin{figure}[t]
   \centering
   \includegraphics{figures/fig1_same_landscape.pdf}
-  \caption{One landscape, two readouts.
-    (a)~The RX-product benchmark: an RX product state on $n$ qubits with target $|0^n\rangle$ and fidelity
-    $F(\theta) = \prod_j \cos^2(\theta_j/2)$, $\theta_j \sim U[-\pi, \pi]$, and the parameter-shift gradient of
-    $C = 1 - F$ with respect to $\theta_k$ ($k = 0$). The two shifted fidelities are estimated either by a Loschmidt
-    (projector) readout or by an ancilla SWAP test. Both readouts estimate the same $F_\pm$ and the same exact gradient
-    $g$; they differ only in the per-shot statistics, $F(1 - F)$ for Loschmidt and $1 - F^2$ for SWAP.
-    % (a) is a placeholder until the Figure 1(a) schematic (Shravan, due 19 Nov) replaces it.
-    (b)~Median $\log_{10}$ of the shots per shifted circuit, $M$, needed for SNR $\ge 1$, over 100\,000 $\theta$ per $n$,
+  \caption{One landscape, two readouts. The RX-product benchmark is an RX product state on $n$ qubits with target
+    $|0^n\rangle$ and fidelity $F(\theta) = \prod_j \cos^2(\theta_j/2)$, $\theta_j \sim U[-\pi, \pi]$, and the
+    parameter-shift gradient of $C = 1 - F$ with respect to $\theta_k$ ($k = 0$). The two shifted fidelities are
+    estimated either by a Loschmidt (projector) readout or by an ancilla SWAP test. Both readouts estimate the same
+    $F_\pm$ and the same exact gradient $g$; they differ only in the per-shot statistics, $F(1 - F)$ for Loschmidt and
+    $1 - F^2$ for SWAP.
+    (a)~Median $\log_{10}$ of the shots per shifted circuit, $M$, needed for SNR $\ge 1$, over 100\,000 $\theta$ per $n$,
     $n = 2$--$20$, the same $\theta$ for both readouts. Shaded bands are the interquartile range over $\theta$. Lines are
     least-squares fits: slope 0.606 (Loschmidt) and 1.203 (SWAP) decades per qubit, close to
     $\log_{10} 4$ and $\log_{10} 16$.
-    (c)~For four targets (SNR $\ge 1$, SNR $\ge 2$, sign accuracy $P_c \ge 0.75$ and $P_c \ge 0.9$), the single-population slope
+    (b)~For four targets (SNR $\ge 1$, SNR $\ge 2$, sign accuracy $P_c \ge 0.75$ and $P_c \ge 0.9$), the single-population slope
     minus its reference ($\log_{10} 4$ for Loschmidt, $\log_{10} 16$ for SWAP), in units of $10^{-3}$ decades per qubit.
     Thick bars: 95\% percentile interval over 20 independent seeds of 25\,000 $\theta$ (section~\ref{sec:results-b3}). Thin bars:
     $\theta$-bootstrap 95\% CI.
@@ -45,7 +44,10 @@
     seeds. Dashed line: $(1 + 1/\sqrt{2})/2 = 0.8536$, the population median of the prediction. At $n = 20$ and the
     shot counts of the single-population fits ($M = 64$, 1024 and 16\,384) the median is 0.8527--0.8530.
     The prediction is a limit for $MS \to 0$. Departures at large $MS$, visible at $n = 12$ for $M \ge 1024$, are
-    expected and are not refitted. Panel (a) is exact (no sampling).}
+    expected and are not refitted.
+    (d)~The median over $\theta$ of the probability that the Loschmidt gradient estimate is nonzero, for the same $n$
+    and $M$ and the same symbols as (c). The accuracy in (a)--(c) applies only to this fraction of estimates; the rest
+    are exactly zero. Panel (a) is exact (no sampling).}
   \label{fig:sign}
 \end{figure}
 
@@ -56,7 +58,8 @@
     cells: the RX-product regression arm ($n = 2$--$20$); a hardware-efficient ring ansatz (RY, RZ, CNOT ring); and an
     RX-RY CZ brickwork ansatz. The two entangling ansätze are run at depth 2, depth 4 and depth $n$, with the
     differentiated parameter in the early, middle or late layer, on $n = 4$--16 (depth 2 and 4) or $n = 4$--14
-    (depth $n$). Each cell uses 10 seeds of 4000 $\theta$ per $n$. Marker shape and colour give the family; marker fill
+    (depth $n$). Each entangling cell uses 10 seeds of 4000 $\theta$ per $n$, and the RX-product arm 10 seeds of
+    25\,000 $\theta$ per $n$. Marker shape and colour give the family; marker fill
     gives the depth (hollow: 2, half: 4, filled: $n$). Error bars are bootstrap 95\% CIs of the 10-seed mean.
     (a)~The measured gap $b_{\rm SWAP} - b_{\rm LE}$ against $b_S$, the slope of the shifted-fidelity sum; the line is
     equality.
