@@ -3,23 +3,39 @@
 % Captions are moved here from paper/FIGURE_CAPTIONS_DRAFT.md; tests/test_paper_assets.py checks that every number in
 % this file also appears in that reviewed draft. Each PDF is drawn at its printed width (15 cm), so include it at its
 % natural size: do not add width= or scale=, or the 8-12 pt text rule no longer holds. Place each figure near its
-% first citation; the journal numbers figures in citation order. Panel letters are inside the images; captions are not.
+% first citation; the journal numbers figures in citation order. Panel letters are inside the images (Figure 1(a), the schematic, is drawn here in LaTeX); captions are not.
 % Paths are relative to paper/ (the manuscript root holds a figures/ folder). Labels match the results draft. All data come from classical simulation; none is from quantum hardware.
 
+% Figure 1 as in the manuscript (Shravan, 24 November): panel (a) is the circuit schematic drawn with quantikz, and
+% fig1_same_landscape.pdf holds panels (b) and (c), so it needs no trim. Needs \usepackage{quantikz}.
 \begin{figure}[t]
   \centering
+  \begin{minipage}{\linewidth}\centering
+  {\small\textbf{(a)}\hfill\mbox{}}\\[-2pt]
+  \begin{quantikz}[row sep=0.3cm, column sep=0.4cm]
+  \lstick{$\ket{0^n}$} & \qwbundle{n} & \gate{U(\boldsymbol{\theta}\pm\tfrac{\pi}{2}\mathbf{e}_k)} & \gate{V^\dagger} & \meter{} & \setwiretype{c}\rstick{Loschmidt echo: click if $0^n$, prob.\ $F_\pm$}
+  \end{quantikz}
+  \par\medskip
+  \begin{quantikz}[row sep=0.3cm, column sep=0.4cm]
+  \lstick{$\ket{0}$} & & \gate{H} & \ctrl{2} & \gate{H} & \meter{} & \setwiretype{c}\rstick{SWAP test: $\pm1$ with mean $F_\pm$}\\
+  \lstick{$\ket{0^n}$} & \qwbundle{n} & \gate{U(\boldsymbol{\theta}\pm\tfrac{\pi}{2}\mathbf{e}_k)} & \swap{1} & & \\
+  \lstick{$\ket{0^n}$} & \qwbundle{n} & \gate{V} & \targX{} & &
+  \end{quantikz}
+  \end{minipage}
+  \par\medskip
   \includegraphics{figures/fig1_same_landscape.pdf}
-  \caption{One landscape, two readouts. The RX-product benchmark is an RX product state on $n$ qubits with target
-    $|0^n\rangle$ and fidelity $F(\theta) = \prod_j \cos^2(\theta_j/2)$, $\theta_j \sim U[-\pi, \pi]$, and the
-    parameter-shift gradient of $C = 1 - F$ with respect to $\theta_k$ ($k = 0$). The two shifted fidelities are
-    estimated either by a Loschmidt (projector) readout or by an ancilla SWAP test. Both readouts estimate the same
-    $F_\pm$ and the same exact gradient $g$; they differ only in the per-shot statistics, $F(1 - F)$ for Loschmidt and
-    $1 - F^2$ for SWAP.
-    (a)~Median $\log_{10}$ of the shots per shifted circuit, $M$, needed for SNR $\ge 1$, over 100\,000 $\theta$ per $n$,
+  \caption{One landscape, two readouts.
+    (a)~The two readouts of the same shifted fidelity $F_\pm = F(\theta \pm \tfrac{\pi}{2} e_k)$. The Loschmidt echo
+    applies the inverse of the target preparation $V$ and tests for $0^n$; the SWAP test compares the trial state
+    with a copy of the target. Both give unbiased estimates of the same gradient $g = (F_- - F_+)/2$; they differ
+    only in the per-shot statistics, $F(1 - F)$ for Loschmidt and $1 - F^2$ for SWAP. Panels (b) and (c) use the
+    RX-product benchmark, $F(\theta) = \prod_j \cos^2(\theta_j/2)$ with $\theta_j \sim U[-\pi, \pi]$, target
+    $|0^n\rangle$ and $k = 0$.
+    (b)~Median $\log_{10}$ of the shots per shifted circuit, $M$, needed for SNR $\ge 1$, over 100\,000 $\theta$ per $n$,
     $n = 2$--$20$, the same $\theta$ for both readouts. Shaded bands are the interquartile range over $\theta$. Lines are
     least-squares fits: slope 0.606 (Loschmidt) and 1.203 (SWAP) decades per qubit, close to
     $\log_{10} 4$ and $\log_{10} 16$.
-    (b)~For four targets (SNR $\ge 1$, SNR $\ge 2$, sign accuracy $P_c \ge 0.75$ and $P_c \ge 0.9$), the single-population slope
+    (c)~For four targets (SNR $\ge 1$, SNR $\ge 2$, sign accuracy $P_c \ge 0.75$ and $P_c \ge 0.9$), the single-population slope
     minus its reference ($\log_{10} 4$ for Loschmidt, $\log_{10} 16$ for SWAP), in units of $10^{-3}$ decades per qubit.
     Thick bars: 95\% percentile interval over 20 independent seeds of 25\,000 $\theta$ (section~\ref{sec:results-b3}). Thin bars:
     $\theta$-bootstrap 95\% CI.
@@ -58,8 +74,8 @@
     cells: the RX-product regression arm ($n = 2$--$20$); a hardware-efficient ring ansatz (RY, RZ, CNOT ring); and an
     RX-RY CZ brickwork ansatz. The two entangling ansätze are run at depth 2, depth 4 and depth $n$, with the
     differentiated parameter in the early, middle or late layer, on $n = 4$--16 (depth 2 and 4) or $n = 4$--14
-    (depth $n$). Each entangling cell uses 10 seeds of 4000 $\theta$ per $n$, and the RX-product arm 10 seeds of
-    25\,000 $\theta$ per $n$. Marker shape and colour give the family; marker fill
+    (depth $n$). Each entangling cell uses 10 seeds of 4000 $\theta$ per $n$; the RX-product arm uses 10 seeds of
+    25\,000. Marker shape and colour give the family; marker fill
     gives the depth (hollow: 2, half: 4, filled: $n$). Error bars are bootstrap 95\% CIs of the 10-seed mean.
     (a)~The measured gap $b_{\rm SWAP} - b_{\rm LE}$ against $b_S$, the slope of the shifted-fidelity sum; the line is
     equality.
