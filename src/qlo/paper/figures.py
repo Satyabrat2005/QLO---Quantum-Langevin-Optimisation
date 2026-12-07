@@ -43,7 +43,7 @@ def _fam_style(family: str) -> tuple[str, str]:
             "rxry_czbrick": ("^", ST.OKABE["vermillion"])}[family]
 
 
-FAMILY_LABEL = {"rx_product": "RX product", "hea_ring": "HEA ring", "rxry_czbrick": "RX-RY CZ brickwork"}
+FAMILY_LABEL = {"rx_product": "RX product", "hea_ring": "ring ansatz", "rxry_czbrick": "CZ brickwork"}
 REGIME_FACE = {"product": 1.0, "d2": 0.0, "d4": 0.5, "dn": 1.0}      # marker fill: hollow d = 2, half d = 4, filled d = n
 
 
@@ -85,7 +85,7 @@ def fig1():
           filters="scheme in {loschmidt, swap}; n = 2..20 (100,000 theta per n, k = 0)", aggregation="committed medians and quartiles; committed OLS fit",
           ci="band = interquartile range over theta (not an uncertainty of the median)", function="fig1")
 
-    targets = [("snr1", r"SNR$\geq$1"), ("snr2", r"SNR$\geq$2"), ("dir0.75", r"$P_c\!\geq\!0.75$"), ("dir0.9", r"$P_c\!\geq\!0.9$")]
+    targets = [("snr1", r"SNR $\geq 1$"), ("snr2", r"SNR $\geq 2$"), ("dir0.75", r"$P_c \geq 0.75$"), ("dir0.9", r"$P_c \geq 0.9$")]
     p = iv[(iv.fit_range == "primary_2_20") & iv.metric.str.startswith("slope_")].set_index("metric")   # drops the two text summary rows
     p = p[["stage7_estimate", "seed_pct_lo", "seed_pct_hi", "theta_lo", "theta_hi"]].apply(lambda col: col.astype(float))
     for off, sc, ref in ((-0.14, "loschmidt", LOG4), (0.14, "swap", LOG16)):
@@ -185,7 +185,6 @@ def fig2():
     d4.set_xlabel(r"shots per shifted circuit $M$")
     d4.set_ylabel(r"median $P(\hat g_{\rm LE} \neq 0)$")
     d4.set_xlim(c.get_xlim())
-    d4.text(0.97, 0.04, "symbols as in (c)", transform=d4.transAxes, ha="right", va="bottom")
     ST.panel_label(d4, "d")
     panel("2", "d", source="results/b3_hardening/sign_law_summary.csv",
           columns="n, shots, reference_median_le_p_zero",
@@ -217,18 +216,35 @@ def fig3():
     for fam in ("rx_product", "hea_ring", "rxry_czbrick"):
         mk, col = _fam_style(fam)
         a.plot([], [], mk, color=col, mfc=col, label=FAMILY_LABEL[fam], ms=3.4)
-    a.legend(loc="upper left", handlelength=1.0)
+    a.add_artist(a.legend(loc="upper left", handlelength=1.0))
+    depth_keys = [a.plot([], [], "o", color="0.35", mfc=_face("0.35", rg), mec="0.35", ms=3.4)[0] for rg in ("d2", "d4", "dn")]
+    a.legend(depth_keys, ["depth 2", "depth 4", "depth $n$"], loc="lower right", handlelength=1.0)
     ST.panel_label(a, "a")
 
     lab = []
+    order = [(r.family, r.regime) for _, r in m.iterrows()]
+    if order != sorted(order, key=lambda t: (list(FAMILY_LABEL).index(t[0]), list(REGIME_FACE).index(t[1]))):
+        raise ValueError("Figure 3b groups cells by family and depth and needs main_table rows in that order")
     for i, r in m.iterrows():
         y = 100 * r.eps_gap / r.b_S
         mk, col = _fam_style(r.family)
         b.errorbar([i], [y], yerr=[[y - 100 * r.eps_gap_ci_lo / r.b_S], [100 * r.eps_gap_ci_hi / r.b_S - y]], fmt=mk, color=col,
                    mfc=_face(col, r.regime), mec=col, ms=3.0, lw=0.6)
-        lab.append("RX" if r.family == "rx_product" else f"{'HEA' if r.family == 'hea_ring' else 'CZ'} {r.regime} {r.position[0]}")
+        lab.append("RX" if r.family == "rx_product" else r.position[0])       # E, M, L: early, middle, late parameter
     b.axhline(0, color="k", lw=0.6)
-    b.set_xticks(range(len(m)), lab, rotation=90)
+    b.set_xticks(range(len(m)), lab)
+    b.set_xlim(-0.6, len(m) - 0.4)
+    xt = b.get_xaxis_transform()
+    for fam in ("hea_ring", "rxry_czbrick"):
+        idx = m.index[m.family == fam]
+        b.text((idx.min() + idx.max()) / 2, -0.20, FAMILY_LABEL[fam], transform=xt, ha="center", va="top")
+        for rg, t in (("d2", "2"), ("d4", "4"), ("dn", "$n$")):
+            j = m.index[(m.family == fam) & (m.regime == rg)]
+            b.text((j.min() + j.max()) / 2, -0.11, t, transform=xt, ha="center", va="top")
+            if j.max() < len(m) - 1:
+                b.axvline(j.max() + 0.5, color="0.8", lw=0.5, zorder=0)
+    b.axvline(0.5, color="0.8", lw=0.5, zorder=0)
+    b.text(-0.6, -0.11, "depth", transform=xt, ha="right", va="top")
     b.set_ylabel(r"$\varepsilon_{\rm gap}/b_S$  [%]")
     b.tick_params(axis="x", top=False)
     ST.panel_label(b, "b")
@@ -242,7 +258,7 @@ def fig3():
         c.errorbar([pos_x[r.position] + jit[(r.family, r.regime)]], [y], yerr=[[y - 1e3 * r.b_r_ci_lo], [1e3 * r.b_r_ci_hi - y]], fmt=mk,
                    color=col, mfc=_face(col, r.regime), mec=col, ms=3.4, lw=0.6)
     c.axhline(0, color="k", lw=0.6)
-    c.set_xticks(range(4), ["RX $k{=}0$", "early", "middle", "late"])
+    c.set_xticks(range(4), ["RX ($k{=}0$)", "early", "middle", "late"])
     c.set_ylabel(r"$10^3\,b_r$  [decades / qubit]")
     c.tick_params(axis="x", top=False)
     ST.panel_label(c, "c")
@@ -299,13 +315,10 @@ def fig4():
             y, lo, hi = (1e3 * (v - ref[est]) for v in (r.stage7_population_slope, r.replicate_pct_lo, r.replicate_pct_hi))
             b.errorbar([i + off], [y], yerr=[[y - lo], [hi - y]], fmt=kw["marker"], color=kw["color"], mfc=kw["color"] if filled else "white",
                        mec=kw["color"], ms=3.4, lw=0.7)
-            if filled:
-                b.text(i + off, hi + 0.6, f"{r.stage7_population_slope:.4f}", ha="center", va="bottom", rotation=90)
     b.axhline(0, color="0.4", lw=0.5, ls=":")
-    b.set_xticks(range(4), ["LE", "anc.\nSWAP", "destr.\nSWAP", "Had."])
-    b.tick_params(axis="x", top=False)
+    b.set_xticks([])
     b.set_xlim(-0.6, 3.6)
-    b.set_ylim(-9, 20)
+    b.set_ylim(-8, 13)
     b.set_ylabel(r"$10^3\,(b - b_{\rm ref})$  [decades / qubit]")
     b.plot([], [], "ko", ms=3, label="$n=2$–$20$")
     b.plot([], [], "ko", mfc="white", ms=3, label=r"$n \geq 8$")
@@ -314,7 +327,7 @@ def fig4():
     panel("4", "b", source="results/b2_estimators/slope_summary.csv",
           columns="estimator, fit_range, quantity, stage7_population_slope, replicate_pct_lo, replicate_pct_hi",
           filters="quantity = median_log10_total_executions; fit_range in {primary_2_20, n_ge_8}",
-          aggregation="slope on the Stage 7 population minus b_ref (log10 4 for Loschmidt and Hadamard, log10 16 for both SWAPs), times 1000; the slope itself is printed above each primary point",
+          aggregation="slope on the Stage 7 population minus b_ref (log10 4 for Loschmidt and Hadamard, log10 16 for both SWAPs), times 1000; the slope values are quoted in the text, not printed on the panel",
           ci="95% percentile interval over the 10 replicate seeds (12000-12009)", function="fig4")
 
     pv = r0.pivot_table(index="n", columns="estimator", values="median_log10_total_executions")
@@ -386,12 +399,12 @@ def fig5():
 
     xs = {p: i for i, p in enumerate(ps)}
     ent = pr[(pr.model == "global") & (pr.family != "rx_product") & (pr.fit_range == "secondary_n_ge_8")]
-    b.plot([xs[p] + 0.15 for p in ent.p], ent.measured_ratio_obs, ".", color="0.6", ms=2.5, label="entangling, global")
+    b.plot([xs[p] + 0.15 for p in ent.p], ent.measured_ratio_obs, ".", color="0.6", ms=2.5, label="entangling cells, global")
     for fr, mfc, lab in (("secondary_n_ge_8", "k", r"RX global, $n\geq 8$"), ("primary", "white", r"RX global, $n=2$–$20$")):
         g = pr[(pr.model == "global") & (pr.family == "rx_product") & (pr.fit_range == fr)].sort_values("p")
         b.plot([xs[p] for p in g.p], g.measured_ratio_obs, "o-", color="k", mfc=mfc, ms=3.2, lw=0.8, label=lab)
     g = pr[(pr.model == "global") & (pr.family == "rx_product") & (pr.fit_range == "secondary_n_ge_8")].sort_values("p")
-    b.plot([xs[p] - 0.15 for p in g.p], g.asym_ratio, "_", color=ST.OKABE["blue"], ms=8, mew=1.2, label="Prop. 5 (RX)")
+    b.plot([xs[p] - 0.15 for p in g.p], g.asym_ratio, "_", color=ST.OKABE["blue"], ms=8, mew=1.2, label="Proposition 5 (RX)")
     lo = pr[(pr.model == "local") & (pr.family == "rx_product") & (pr.fit_range == "secondary_n_ge_8")].sort_values("p")
     b.plot([xs[p] for p in lo.p], lo.measured_ratio_obs, "s--", color=ST.OKABE["vermillion"], ms=3.2, lw=0.8, label=r"RX local, $n\geq 8$")
     b.axhline(2.0, color="0.5", lw=0.5, ls=":")
@@ -427,7 +440,7 @@ def fig5():
     cc = cx[cx.n_star.notna()]
     r = cc[cc.family == "rx_product"].sort_values("p")
     e = cc[cc.family != "rx_product"]
-    d.plot(e.p * 1.08, e.n_star, ".", color="0.55", ms=3, label="B1 entangling cells")
+    d.plot(e.p * 1.08, e.n_star, ".", color="0.55", ms=3, label="entangling cells")
     d.plot(r.p, r.n_star, "o-", color="k", ms=3.2, lw=0.8, label="RX product")
     d.set_xscale("log")
     d.set_xlabel("global depolarising strength $p$")
@@ -445,7 +458,7 @@ def fig6():
     sl, fx = S.table("b2_slopes"), S.table("b2_fixed")
     s = sl[(sl.quantity == "median_log10_total_executions") & (sl.fit_range == "primary_2_20")].set_index("estimator")
     g14 = fx[fx.n == FIXED_N]
-    fig, ax = plt.subplots(1, 2, figsize=(ST.DOUBLE, 6.5 * ST.CM), layout="constrained", gridspec_kw={"wspace": 0.06})
+    fig, ax = plt.subplots(1, 2, figsize=(ST.DOUBLE, 5.8 * ST.CM), layout="constrained", gridspec_kw={"wspace": 0.06})
     for axis, col, ylab, letter in ((ax[0], "median_P_zero", r"median $P(\hat g = 0)$", "a"),
                                     (ax[1], "median_P_correct_given_nonzero", r"median $P(\mathrm{correct} \mid \hat g \neq 0)$", "b")):
         for est in EST4:
@@ -468,7 +481,12 @@ def fig6():
               aggregation=f"marker: value at T = {FIXED_T_MARK} total executions; shaded bar: range over T = 32..32768",
               ci="horizontal bar: 95% percentile interval of the slope over 10 replicate seeds", function="fig6")
     ax[1].axhline(0.5, color="0.4", lw=0.5, ls=":")
-    ax[0].legend(loc="center left")
+    xl, xs = float(s.loc["loschmidt", "stage7_population_slope"]), float(s.loc["swap_ancilla", "stage7_population_slope"])
+    col = {k: ST.EST[k][1] for k in EST4}
+    for axis, yl, yh in ((ax[0], 0.97, 0.22), (ax[1], 0.86, 0.66)):
+        axis.text(xl + 0.04, yl, "Loschmidt", color=col["loschmidt"], ha="left", va="center")
+        axis.text(xl + 0.04, yh, "Hadamard", color=col["hadamard_u"], ha="left", va="center")
+        axis.text(xs - 0.04, yh, "SWAP tests\n(ancilla, destructive)", color=col["swap_ancilla"], ha="right", va="center")
     return fig
 
 

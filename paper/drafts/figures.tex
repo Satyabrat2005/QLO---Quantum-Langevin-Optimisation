@@ -63,7 +63,7 @@
     expected and are not refitted.
     (d)~The median over $\theta$ of the probability that the Loschmidt gradient estimate is nonzero, for the same $n$
     and $M$ and the same symbols as (c). The accuracy in (a)--(c) applies only to this fraction of estimates; the rest
-    are exactly zero. Panel (a) is exact (no sampling).}
+    are exactly zero.}
   \label{fig:sign}
 \end{figure}
 
@@ -71,23 +71,21 @@
   \centering
   \includegraphics{figures/fig3_b1_scaling_rule.pdf}
   \caption{The slope rule across entangling circuits. Slopes of median $\log_{10}$ quantities against $n$ for 17
-    cells: the RX-product regression arm ($n = 2$--$20$); a hardware-efficient ring ansatz (RY, RZ, CNOT ring); and an
-    RX-RY CZ brickwork ansatz. The two entangling ansätze are run at depth 2, depth 4 and depth $n$, with the
-    differentiated parameter in the early, middle or late layer, on $n = 4$--16 (depth 2 and 4) or $n = 4$--14
-    (depth $n$). Each entangling cell uses 10 seeds of 4000 $\theta$ per $n$; the RX-product arm uses 10 seeds of
-    25\,000. Marker shape and colour give the family; marker fill
-    gives the depth (hollow: 2, half: 4, filled: $n$). Error bars are bootstrap 95\% CIs of the 10-seed mean.
-    (a)~The measured gap $b_{\rm SWAP} - b_{\rm LE}$ against $b_S$, the slope of the shifted-fidelity sum; the line is
+    cells: the RX-product benchmark ($n = 2$--$20$), a hardware-efficient ring ansatz (RY, RZ, CNOT ring) and an
+    RX--RY brickwork with CZ gates. The two entangling families are run at depth 2, 4 and $n$, with the differentiated
+    parameter in the early (E), middle (M) or late (L) layer, on $n = 4$--16 (depth 2 and 4) or $n = 4$--14
+    (depth $n$). Each entangling cell uses 10 seeds of 4000 $\theta$ per $n$; the RX-product benchmark uses 10 seeds
+    of 25\,000. Marker shape and colour give the family and marker fill the depth (hollow: 2, half: 4, filled: $n$).
+    Error bars are bootstrap 95\% CIs of the 10-seed mean.
+    (a)~The measured gap $b_{\rm SWAP} - b_{\rm LE}$ against $b_S$, the slope of the shifted-fidelity sum. The line is
     equality.
-    (b)~The residual $\varepsilon_{\rm gap} = (b_{\rm SWAP} - b_{\rm LE}) - b_S$ as a percentage of $b_S$. It ranges
-    from $-1.28\%$ to $-0.48\%$.
+    (b)~The residual $\varepsilon_{\rm gap} = (b_{\rm SWAP} - b_{\rm LE}) - b_S$ as a percentage of $b_S$, cell by cell.
     (c)~$b_r$, the slope of the relative gradient $|r|$, by parameter position. Every $|b_r| \le 3 \times 10^{-3}$
-    decades per qubit. Six cells have CIs that exclude zero; the largest is the brickwork depth-$n$ middle cell
+    decades per qubit; six CIs exclude zero, the largest being the brickwork depth-$n$ middle cell
     ($-2.9 \times 10^{-3}$).
     (d)~The observed exponent ratio $b_{\rm SWAP}/b_{\rm LE}$ against the ratio predicted from the same cell's $b_S$
-    and $b_r$. The observed ratios (1.969--2.010) lie 0.5--1.6\% below the prediction.
-    Two ansatz families, one target state, noiseless circuits and $n \le 16$. The sub-percent residual is reported,
-    not removed.}
+    and $b_r$. The line is equality; the observed ratios lie 0.5--1.6\% below it.
+    All circuits are noiseless, with one target state and $n \le 16$.}
   \label{fig:b1}
 \end{figure}
 
@@ -101,7 +99,7 @@
     agree to $2 \times 10^{-13}$.
     (b)~Each fitted slope minus its reference ($\log_{10} 4$ for Loschmidt and Hadamard, $\log_{10} 16$ for the SWAPs),
     in $10^{-3}$ decades per qubit, for $n = 2$--$20$ (filled) and $n \ge 8$ (open). Error bars are 95\% percentile
-    intervals over 10 replicate seeds of 25\,000 $\theta$. Printed values are the $n = 2$--$20$ slopes.
+    intervals over 10 replicate seeds of 25\,000 $\theta$. Symbols identify the estimators, as in the legend.
     (c)~Ratio of median total executions: Hadamard to Loschmidt is 9.0 at $n = 2$ and 9.4--9.55 for $n \ge 4$;
     destructive to ancilla SWAP is 1.
     (d--f)~At $n = 14$ and a fixed budget of $T$ total executions: (d)~the median probability of an exactly zero
@@ -109,7 +107,8 @@
     the correct sign. These are exact enumerations, except Hadamard at $T \ge 8192$, which is Monte Carlo with
     20\,000 repetitions.
     Executions are counted per gradient component. Qubit number, circuit depth, ancillas and the number of state copies
-    differ between readouts, so equal execution counts do not mean equal hardware cost. Noiseless simulation only.}
+    differ between readouts, so equal execution counts do not mean equal hardware cost. All results are from
+    noiseless simulation.}
   \label{fig:estimators}
 \end{figure}
 
@@ -118,21 +117,21 @@
   \includegraphics{figures/fig5_noise.pdf}
   \caption{Depolarising noise. Global depolarising noise acts after every layer, which is exactly equivalent to
     $F' = qF + (1 - q)/2^n$ with $q = (1 - p)^L$. It is applied to the RX product ($L = 1$) and to the 16 entangling
-    cells of figure~\ref{fig:b1}. Local single-qubit depolarising noise is applied to the RX product only. The data reuse the $\theta$
-    populations of figure~\ref{fig:b1} (10 seeds).
+    cells of figure~\ref{fig:b1}. Local single-qubit depolarising noise is applied to the RX product only. The
+    parameter settings are those of figure~\ref{fig:b1} (10 seeds).
     (a)~Three-point local slopes of the seed-mean medians for the RX product under global noise: Loschmidt
     $b_{\rm LE}$ (filled markers, solid lines) and SWAP $b_{\rm SWAP}$ (open markers, dashed lines), for $p = 0$ to
     $10^{-1}$; marker shape and colour give $p$. With noise, $b_{\rm LE}$ rises from $\log_{10} 4$ toward $\log_{10} 8$
     (0.90 at the largest window for $p \ge 10^{-2}$). $b_{\rm SWAP}$ stays at 1.20.
     (b)~$b_{\rm SWAP}/b_{\rm LE}$ against $p$: the RX product under global noise, fitted over $n = 2$--$20$ (open) and
     $n \ge 8$ (filled); the Proposition~5 asymptote for the RX product (bars); the RX product under local
-    noise (squares); and the 16 entangling cells under global noise (grey, $n \ge 8$).
+    noise (squares); and the 16 entangling cells under global noise (grey dots, $n \ge 8$).
     (c)~Measured $b_S'$ for the RX product under local noise, with the closed form of Proposition~6 (line).
     (d)~The crossover $n^*$, where the noise floor equals the noiseless signal scale, for the RX product ($n^* = 15.4$,
     12.1, 8.7 and 5.2 at $p = 10^{-4}$ to $10^{-1}$) and for the 13 entangling cells whose crossover lies inside the
     tested range (all at $p = 10^{-1}$). Cells where the signal dominates throughout are not plotted.
-    Simulated depolarising channels only, with an ideal SWAP target copy. Other noise channels, local noise on
-    entangling circuits, and hardware are not covered. The fixed-depth entangling cells are mostly pre-asymptotic at
+    Only depolarising channels are simulated, with an ideal SWAP target copy; other channels, local noise on
+    entangling circuits and hardware are not covered. The fixed-depth entangling cells are mostly pre-asymptotic at
     $n \le 16$.}
   \label{fig:noise}
 \end{figure}
@@ -140,15 +139,14 @@
 \begin{figure}[t]
   \centering
   \includegraphics{figures/fig6_empirical_estimator_comparison.pdf}
-  \caption{Shot-cost exponent and finite-shot failure of the four estimators. For the four estimators of
-    figure~\ref{fig:estimators}, the horizontal axis is the fitted shot-cost exponent (median total executions,
-    $n = 2$--$20$, with the 95\% replicate interval). The vertical axis is a finite-shot failure statistic for the RX
-    product at $n = 14$: (a)~the median probability of an exactly zero estimate; (b)~the median probability of the
-    correct sign given a nonzero estimate. Markers are the values at $T = 2048$ total executions; the shaded bars
-    show the range over $T = 32$--32\,768. Loschmidt combines the lower exponent with exact-zero estimates. Both SWAP
-    readouts combine the higher exponent with nonzero estimates whose sign is correct half the time. The Hadamard
-    U-statistic combines the lower exponent with nonzero estimates whose sign is correct half the time.
-    One landscape (RX product), one $n$ and the budget grid of figure~\ref{fig:estimators}; measured values only.}
+  \caption{Shot-cost exponent and finite-shot failure of the four estimators of figure~\ref{fig:estimators}. The
+    horizontal axis is the fitted shot-cost exponent (median total executions, $n = 2$--$20$, with the 95\% replicate
+    interval). The vertical axis is a finite-shot failure statistic for the RX product at $n = 14$: (a)~the median
+    probability of an exactly zero estimate; (b)~the median probability of the correct sign given a nonzero estimate.
+    Markers are the values at $T = 2048$ total executions; the shaded bars show the range over $T = 32$--32\,768.
+    Loschmidt has the lower exponent and fails by returning exactly zero. Both SWAP readouts have the higher exponent
+    and fail by returning nonzero estimates with a random sign. The Hadamard estimator has the lower exponent but fails
+    like SWAP. Measured values for one landscape, one $n$ and the budgets of figure~\ref{fig:estimators}.}
   \label{fig:failure}
 \end{figure}
 

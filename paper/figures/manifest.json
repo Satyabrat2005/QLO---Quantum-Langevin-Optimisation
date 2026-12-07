@@ -1,7 +1,7 @@
 {
   "entrypoint": "python -m qlo.paper.figures",
-  "git_commit": "d17c29cfff47ad93b189eeeb07d98957ab357cb5+dirty",
-  "generated_utc": "2026-12-06T23:26:14Z",
+  "git_commit": "a0a2800a89837e60a2a7fdb3f162e41ff02b11e9",
+  "generated_utc": "2026-12-07T00:09:25Z",
   "figures": [
     {
       "name": "fig1_same_landscape",
@@ -9,11 +9,11 @@
       "files": [
         {
           "filename": "fig1_same_landscape.pdf",
-          "sha256": "b7874b92d54e13eb2a7289431a424d6583c1db3980a497adf5221150067df572"
+          "sha256": "deeab121c6030cdaeea40ff18dceac8b1349c9fdf87328f9827193a1470797d8"
         },
         {
           "filename": "png/fig1_same_landscape.png",
-          "sha256": "ded15c0459adcd664d4a465313ca23247ee2311e3bfdf0ac1fe9cf66c913bd58"
+          "sha256": "ed719123351bb8955aee12e1c6f53ef85e3f275b350ff9481168ba5705276296"
         }
       ],
       "panels": [
@@ -41,11 +41,11 @@
       "files": [
         {
           "filename": "fig2_conditional_sign_law.pdf",
-          "sha256": "070d2cf7823d21b3214e4c29727faf6ec8aa968d50c5287de47662e7b220ac41"
+          "sha256": "04250516de3d09140903582eb4cf37d51a4319023765850639b229c7be8dab25"
         },
         {
           "filename": "png/fig2_conditional_sign_law.png",
-          "sha256": "de194680f3b1c8d107d9eca43a2c613e8b8656b39c411afa6e4613491376fa51"
+          "sha256": "f5df153d4e98052675f54ad24b8e2fa61c19fd1451aa8d085e4381e6d0360521"
         }
       ],
       "panels": [
@@ -75,11 +75,11 @@
       "files": [
         {
           "filename": "fig3_b1_scaling_rule.pdf",
-          "sha256": "37c466f4674de49562805510bcc6f92b3028cefa288a782b78fcf975b0f3a7a8"
+          "sha256": "3e8d506e5a355f50d46c474d07e270552b554347c784d5334f4be7633919a96f"
         },
         {
           "filename": "png/fig3_b1_scaling_rule.png",
-          "sha256": "276179997670831626d1c3e59db4ad5dc3f68484bd88d7d33f5eaa89bc23ab6a"
+          "sha256": "a7763cf4bf013fb81ca2cad100f8b4552159060ecbc4133f68228884af26821a"
         }
       ],
       "panels": [
@@ -101,11 +101,11 @@
       "files": [
         {
           "filename": "fig4_four_estimators.pdf",
-          "sha256": "e09e20dd2390ffc84ed38b0bc3c9f8e0dc13922949e0fdbb06732a3acef7d486"
+          "sha256": "16f09a49412fbf94b547db0853e68277d38e95721c9acc52ff9f7b92ec58ef6e"
         },
         {
           "filename": "png/fig4_four_estimators.png",
-          "sha256": "0395f6f432b26e4486cda45cd35a8c738fe01fd4a0ac9ebb8e7116285d9afe25"
+          "sha256": "9a22ba210ae8cadb0d7817588527766be6653c90af8625e991576480ab82811e"
         }
       ],
       "panels": [
@@ -137,11 +137,11 @@
       "files": [
         {
           "filename": "fig5_noise.pdf",
-          "sha256": "43c7369ddedb1181f7bd34e85cb4bb46df4fa7bdbf7a1407ed6430a3bc1269b5"
+          "sha256": "6e34d7ae59bed4a8e3c4f6c0a4c5e5397201bebe3799cf7f18edb11f23de9b52"
         },
         {
           "filename": "png/fig5_noise.png",
-          "sha256": "2b099f04eb4d16c1c7303b2886c28589e160b8bf745b932c2eb4422cb69a00a5"
+          "sha256": "95682ad24271334b87af106d25945045dbb770d247825bccfe44ff7d29062a0f"
         }
       ],
       "panels": [
@@ -175,11 +175,11 @@
       "files": [
         {
           "filename": "fig6_empirical_estimator_comparison.pdf",
-          "sha256": "6d47d630f7a441cbe84bc2f31378c01b1c9794faac34191955ee1833b47e9f6d"
+          "sha256": "34a4cd450840b0e3ce67fc60d04a3a2432e310862634145a05e7789c5fdf1117"
         },
         {
           "filename": "png/fig6_empirical_estimator_comparison.png",
-          "sha256": "cd4d1ba964aa33274143b7ec0b97f3f771ad7c3a12a526ad45bce44586ecc119"
+          "sha256": "c9f226a123de9f66025bd25764eafdabcb398ba0d7d22955d4f22d0e298e22f8"
         }
       ],
       "panels": [
