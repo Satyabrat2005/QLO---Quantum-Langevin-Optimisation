@@ -57,7 +57,7 @@ position (k = 0) and noiseless circuits are shown.
   are exactly zero.
 
 **Limitation.** The prediction is a limit for M·S → 0. Departures at large M·S, visible at n = 12 for M ≥ 1,024,
-are expected and are not refitted. Panel (a) is exact (no sampling). Panel (c) uses the cancellation-safe values
+are expected and are not refitted. Panel (c) uses the cancellation-safe values
 that replace the earlier Stage 7 figure (Phase 8 I1).
 
 ---
@@ -65,13 +65,13 @@ that replace the earlier Stage 7 figure (Phase 8 I1).
 **Figure 3. The slope rule across entangling circuits (B1).**
 
 The data are slopes of median log₁₀ quantities against n for 17 cells:
-- the RX-product regression arm, n = 2–20;
+- the RX-product benchmark, n = 2–20;
 - a hardware-efficient ring ansatz (RY, RZ, CNOT ring);
-- an RX-RY CZ brickwork ansatz.
+- an RX–RY brickwork with CZ gates.
 
 The two entangling ansätze are run at depth 2, depth 4 and depth n, with the differentiated parameter in the early,
-middle or late layer, on n = 4–16 (depth 2 and 4) or n = 4–14 (depth n). Each entangling cell uses 10 seeds of 4000
-θ per n; the RX-product arm uses 10 seeds of 25,000.
+middle or late layer (E, M, L), on n = 4–16 (depth 2 and 4) or n = 4–14 (depth n). Each entangling cell uses 10 seeds of 4000
+θ per n; the RX-product benchmark uses 10 seeds of 25,000.
 Marker shape is the family; marker fill is the depth (hollow: 2, half: 4, filled: n). Error bars are bootstrap 95%
 CIs of the 10-seed mean.
 
@@ -96,7 +96,7 @@ The estimators are Loschmidt, ancilla SWAP, destructive SWAP (two copies, no anc
   ancilla SWAP medians agree to 2 × 10⁻¹³.
 - **(b) Fitted slopes.** Each slope minus its reference (log₁₀ 4 for Loschmidt and Hadamard, log₁₀ 16 for the SWAPs),
   in 10⁻³ decades per qubit, for n = 2–20 (filled) and n ≥ 8 (open). Error bars are 95% percentile intervals over 10
-  replicate seeds of 25,000 θ. Printed values are the n = 2–20 slopes.
+  replicate seeds of 25,000 θ. Symbols identify the estimators, as in the legend.
 - **(c) Execution ratios.** Ratio of median total executions: Hadamard to Loschmidt is 9.0 at n = 2 and 9.4–9.55 for
   n ≥ 4; destructive to ancilla SWAP is 1.
 - **(d–f) Fixed budgets.** At n = 14 and a fixed budget of T total executions:
@@ -145,9 +145,9 @@ n = 2–20, with the 95% replicate interval). The vertical axis is a finite-shot
 - (b) the median probability of the correct sign given a nonzero estimate.
 
 Markers are the values at T = 2048 total executions. The shaded bars show the range over T = 32–32,768.
-- Loschmidt combines the lower exponent with exact-zero estimates.
-- Both SWAP readouts combine the higher exponent with nonzero estimates whose sign is correct half the time.
-- The Hadamard U-statistic combines the lower exponent with nonzero estimates whose sign is correct half the time.
+- Loschmidt has the lower exponent and fails by returning exactly zero.
+- Both SWAP readouts have the higher exponent and fail by returning nonzero estimates with a random sign.
+- The Hadamard estimator has the lower exponent but fails like SWAP.
 
 **Limitation.** One landscape (RX product), one n and the B2 budget grid. Whether exponent and failure type are
 independent properties in general is the open principal-track question P4. This figure shows measured values only.
