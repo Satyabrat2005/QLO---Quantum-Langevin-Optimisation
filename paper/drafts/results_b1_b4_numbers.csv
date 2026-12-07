@@ -38,12 +38,9 @@ token,kind,source,locator,what
 "100,000",text,docs/b3/B3_STATISTICAL_HARDENING.md,"The regenerated Stage 7 population (seed 0): 100,000 θ per n",Stage 7 single population size per n
 "25,000",text,docs/b1/B1_ENTANGLING_SWEEPS.md,"25,000 θ per (seed, n), the B3 per-seed size",B3 settings per seed
 0.6053,text,docs/b3/B3_STATISTICAL_HARDENING.md,"| SNR ≥ 1 | 0.6053 | 0.0010 | [0.6034, 0.6070]",B3 LE slope seed mean
-0.6034,text,docs/b3/B3_STATISTICAL_HARDENING.md,"| SNR ≥ 1 | 0.6053 | 0.0010 | [0.6034, 0.6070]",B3 LE seed pct lo
-0.6070,text,docs/b3/B3_STATISTICAL_HARDENING.md,"| SNR ≥ 1 | 0.6053 | 0.0010 | [0.6034, 0.6070]",B3 LE seed pct hi
 0.0010,text,docs/b3/B3_STATISTICAL_HARDENING.md,"| SNR ≥ 1 | 0.6053 | 0.0010 | [0.6034, 0.6070]",B3 LE seed SD
 1.2014,text,docs/b3/B3_STATISTICAL_HARDENING.md,"| SNR ≥ 1 | 1.2014 | 0.0019 | [1.1985, 1.2050]",B3 SWAP slope seed mean
 1.1985,text,docs/b3/B3_STATISTICAL_HARDENING.md,"| SNR ≥ 1 | 1.2014 | 0.0019 | [1.1985, 1.2050]",B3 SWAP seed pct lo
-1.2050,text,docs/b3/B3_STATISTICAL_HARDENING.md,"| SNR ≥ 1 | 1.2014 | 0.0019 | [1.1985, 1.2050]",B3 SWAP seed pct hi
 0.0019,text,docs/b3/B3_STATISTICAL_HARDENING.md,"| SNR ≥ 1 | 1.2014 | 0.0019 | [1.1985, 1.2050]",B3 SWAP seed SD
 0.9998,text,docs/b3/B3_STATISTICAL_HARDENING.md,Per-seed R² ≥ 0.9998 in every seed,B3 per-seed R2
 0.6059,text,docs/b2/B2_ADDITIONAL_ESTIMATORS.md,| Loschmidt | 2–20 | 0.6059 | 0.99994 |,Stage 7 LE slope
