@@ -118,7 +118,7 @@ and columns listed. CI = the uncertainty drawn in the panel.
 - **Source:** results/b2_estimators/slope_summary.csv
 - **Columns:** estimator, fit_range, quantity, stage7_population_slope, replicate_pct_lo, replicate_pct_hi
 - **Filters:** quantity = median_log10_total_executions; fit_range in {primary_2_20, n_ge_8}
-- **Aggregation:** slope on the Stage 7 population minus b_ref (log10 4 for Loschmidt and Hadamard, log10 16 for both SWAPs), times 1000; the slope itself is printed above each primary point
+- **Aggregation:** slope on the Stage 7 population minus b_ref (log10 4 for Loschmidt and Hadamard, log10 16 for both SWAPs), times 1000; the slope values are quoted in the text, not printed on the panel
 - **CI:** 95% percentile interval over the 10 replicate seeds (12000-12009)
 - **Function:** `qlo.paper.figures.fig4`
 - **Output:** `paper/figures/fig4_four_estimators.pdf`
