@@ -115,22 +115,22 @@
 \begin{figure}[t]
   \centering
   \includegraphics{figures/fig5_noise.pdf}
-  \caption{Depolarising noise. Global depolarising noise acts after every layer, which is exactly equivalent to
+  \caption{Depolarizing noise. Global depolarizing noise acts after every layer, which is exactly equivalent to
     $F' = qF + (1 - q)/2^n$ with $q = (1 - p)^L$. It is applied to the RX product ($L = 1$) and to the 16 entangling
-    cells of figure~\ref{fig:b1}. Local single-qubit depolarising noise is applied to the RX product only. The
+    cells of figure~\ref{fig:b1}. Local single-qubit depolarizing noise is applied to the RX product only. The
     parameter settings are those of figure~\ref{fig:b1} (10 seeds).
     (a)~Three-point local slopes of the seed-mean medians for the RX product under global noise: Loschmidt
     $b_{\rm LE}$ (filled markers, solid lines) and SWAP $b_{\rm SWAP}$ (open markers, dashed lines), for $p = 0$ to
     $10^{-1}$; marker shape and colour give $p$. With noise, $b_{\rm LE}$ rises from $\log_{10} 4$ toward $\log_{10} 8$
     (0.90 at the largest window for $p \ge 10^{-2}$). $b_{\rm SWAP}$ stays at 1.20.
     (b)~$b_{\rm SWAP}/b_{\rm LE}$ against $p$: the RX product under global noise, fitted over $n = 2$--$20$ (open) and
-    $n \ge 8$ (filled); the Proposition~5 asymptote for the RX product (bars); the RX product under local
+    $n \ge 8$ (filled); the Proposition~\ref{prop:global} asymptote for the RX product (bars); the RX product under local
     noise (squares); and the 16 entangling cells under global noise (grey dots, $n \ge 8$).
-    (c)~Measured $b_S'$ for the RX product under local noise, with the closed form of Proposition~6 (line).
+    (c)~Measured $b_S'$ for the RX product under local noise, with the closed form of Proposition~\ref{prop:local} (line).
     (d)~The crossover $n^*$, where the noise floor equals the noiseless signal scale, for the RX product ($n^* = 15.4$,
     12.1, 8.7 and 5.2 at $p = 10^{-4}$ to $10^{-1}$) and for the 13 entangling cells whose crossover lies inside the
     tested range (all at $p = 10^{-1}$). Cells where the signal dominates throughout are not plotted.
-    Only depolarising channels are simulated, with an ideal SWAP target copy; other channels, local noise on
+    Only depolarizing channels are simulated, with an ideal SWAP target copy; other channels, local noise on
     entangling circuits and hardware are not covered. The fixed-depth entangling cells are mostly pre-asymptotic at
     $n \le 16$.}
   \label{fig:noise}

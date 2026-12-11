@@ -92,7 +92,6 @@ prediction, as expected for a statement about the limit $MS \to 0$: at $n = 12$,
 \subsection{Four estimators: shot exponent and fixed-budget failure}
 \label{sec:results-b2}
 
-% Whether this is a headline claim (Main 3) depends on P2/P4; the data below stand either way.
 We compared four unbiased estimators of the same fidelity gradient on the RX-product benchmark: the Loschmidt echo;
 the ancilla SWAP test~\cite{buhrman2001}; the destructive SWAP test, which measures two copies in the Bell basis and
 needs no ancilla~\cite{garciaescartin2013}; and a Hadamard-test estimator. The Hadamard test measures the real and
@@ -122,12 +121,11 @@ These fixed-budget results use one landscape and one value of $n$, in noiseless 
 per gradient component, and the readouts differ in qubit count, depth, ancillas and state copies, so equal executions
 do not mean equal hardware cost.
 
-\subsection{Depolarising noise}
+\subsection{Depolarizing noise}
 \label{sec:results-b4}
 
-% Whether "the noise model decides doubling" is a headline claim (Main 4) depends on P2.
-We used two noise models. Global depolarising noise after each of $L$ layers maps $F \to qF + (1-q)/2^n$ with
-$q = (1-p)^L$. Local single-qubit depolarising noise, a case of the local Pauli noise of ref.~\cite{wang2021}, keeps
+We used two noise models. Global depolarizing noise after each of $L$ layers maps $F \to qF + (1-q)/2^n$ with
+$q = (1-p)^L$. Local single-qubit depolarizing noise, a case of the local Pauli noise of ref.~\cite{wang2021}, keeps
 the RX product a product state. Both give the noisy shifted fidelities exactly as functions of the noiseless ones, so
 we reuse the parameter settings and results of section~\ref{sec:results-b1} without re-simulating. Both closed forms
 agree with density-matrix simulation (maximum error $6.7\times10^{-16}$ global, $5.1\times10^{-14}$ local).
@@ -139,7 +137,7 @@ $+0.006$ decades per qubit in every cell at every $p$.
 \paragraph{Global noise on the RX product.} The SWAP exponent does not change (1.201 over $n = 2$--$20$ at every
 $p$), but the Loschmidt exponent rises: over $n \ge 8$, $b_{\mathrm{LE}}$ is 0.717, 0.803, 0.868 and 0.895 for
 $p = 10^{-4}$, $10^{-3}$, $10^{-2}$ and $10^{-1}$ (figure~\ref{fig:noise}(a)). This is the mechanism of
-Proposition~5: beyond a crossover $n^*$ the noise floor $2(1-q)/2^n$ dominates $S$, the relative gradient starts to
+Proposition~\ref{prop:global}: beyond a crossover $n^*$ the noise floor $2(1-q)/2^n$ dominates $S$, the relative gradient starts to
 decay, and the Loschmidt cost moves from $4^n$ toward $8^n$ while the SWAP cost stays at $16^n$. Three-point local
 slopes over $n = 16$--$20$ reach $b_{\mathrm{LE}} = 0.90$ and an exponent ratio of 1.334 at $p = 10^{-1}$, against the
 asymptotes $\log_{10}8 = 0.903$ and $4/3$. The crossover, where the floor equals the median signal scale, is at
@@ -147,12 +145,12 @@ $n^* = 15.4$, 12.1, 8.7 and 5.2 for $p = 10^{-4}$ to $10^{-1}$ (figure~\ref{fig:
 
 \paragraph{Local noise on the RX product.} $b_r$ stays at zero ($-0.0001$), and $b_S$ falls to 0.5834, 0.5451 and
 0.4451 for $p = 10^{-3}$, $10^{-2}$ and $10^{-1}$, against 0.5831, 0.5447 and 0.4449 from the closed form of
-Proposition~6 (figure~\ref{fig:noise}(c)). With $b_r$ at zero, the exponent ratio stays at 2.00, 2.00 and 1.99.
+Proposition~\ref{prop:local} (figure~\ref{fig:noise}(c)). With $b_r$ at zero, the exponent ratio stays at 2.00, 2.00 and 1.99.
 
 \paragraph{Global noise on the entangling cells.} At $p = 10^{-1}$ the ratio over $n \ge 8$ falls to 1.74--1.93
 across the 16 cells, with $b_r$ between 0.012 and 0.053. In the depth-$n$ cells the measured $b_r$ follows the
-prediction of Proposition~5 (ring ansatz, early parameter: 0.051 against 0.048). The fixed-depth cells are mostly
+prediction of Proposition~\ref{prop:global} (ring ansatz, early parameter: 0.051 against 0.048). The fixed-depth cells are mostly
 pre-asymptotic: their crossover falls inside $n \le 16$ only at $p = 10^{-1}$.
 
-We simulated depolarising channels only, with an ideal SWAP target copy, and did not test local noise on entangling
+We simulated depolarizing channels only, with an ideal SWAP target copy, and did not test local noise on entangling
 circuits, other channels or hardware.
