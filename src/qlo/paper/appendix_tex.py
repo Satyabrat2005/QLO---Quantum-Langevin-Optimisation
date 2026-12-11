@@ -140,7 +140,7 @@ def build(appendix: Path = APPENDIX) -> str:
          r" that precede this paper's analyses. B1 is the slope rule on entangling circuits"
          r" (section~\ref{sec:results-b1}), B2 the four-estimator comparison (section~\ref{sec:results-b2}), B3 the"
          r" seed-to-seed and sign-accuracy checks (sections~\ref{sec:results-b3} and~\ref{sec:results-sign}) and B4"
-         r" the depolarising-noise overlay (section~\ref{sec:results-b4}).", "",
+         r" the depolarizing-noise overlay (section~\ref{sec:results-b4}).", "",
          r"\scriptsize", r"\setlength{\tabcolsep}{3pt}"]
     for t in TABLES:
         L += ["", table(*t, appendix=appendix)]
