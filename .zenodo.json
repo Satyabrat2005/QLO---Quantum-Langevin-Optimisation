@@ -1,0 +1,39 @@
+{
+  "upload_type": "software",
+  "title": "QLO: code and results for \"Measurement cost of parameter shift gradients: Loschmidt echo versus SWAP test on barren plateaus\"",
+  "creators": [
+    {
+      "name": "Sahu, Satyabrat",
+      "affiliation": "Department of Electronics and Communication, GGSIPU, New Delhi, India",
+      "orcid": "0009-0004-8002-0999"
+    },
+    {
+      "name": "Jain, Dhruv",
+      "affiliation": "Emerson High School, Frisco, TX, USA"
+    },
+    {
+      "name": "Sharma, Shravan Kumar",
+      "affiliation": "Department of Chemistry and Biochemistry, University of Notre Dame, Notre Dame, IN, USA",
+      "orcid": "0009-0007-6203-9460"
+    }
+  ],
+  "description": "<p>Code, result files and figure scripts for the paper <em>Measurement cost of parameter shift gradients: Loschmidt echo versus SWAP test on barren plateaus</em> (S. Sahu, D. Jain and S. K. Sharma).</p><p>Variational quantum algorithms estimate gradients from a finite number of measurement shots. On a barren plateau the true gradient is exponentially small, so the shot cost of a usable gradient decides whether training is possible. This study compares two standard ways of reading out the fidelity, the Loschmidt echo and the SWAP test, on the same landscape with the same parameters and the same exact gradient. On the RX-product benchmark the typical shots per shifted circuit grow as about 4<sup>n</sup> with the Loschmidt echo and about 16<sup>n</sup> with the SWAP test (0.606 and 1.203 decades per qubit, 20 independent seeds). The exact shot ratio M<sub>SWAP</sub>/M<sub>LE</sub> = (2 &minus; Q)/(S &minus; Q), where S and Q are built from the two shifted fidelities, holds for any circuit and any noise acting on the trial state; it was checked on 6.74 million parameter points on two entangling ansatze. The archive also covers the noise results (global and local depolarizing).</p><p>The repository holds the code for every experiment, the result files behind every figure and table, and the scripts that rebuild them. <code>paper/figures/FIGURE_SOURCES.md</code> names the result file, columns, filters and aggregation behind each figure panel, and <code>python -m qlo.paper.figures</code> regenerates the figures. All results come from classical simulation.</p>",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "variational quantum algorithms",
+    "barren plateaus",
+    "finite-shot gradients",
+    "parameter shift rule",
+    "SWAP test",
+    "Loschmidt echo",
+    "measurement cost"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Satyabrat2005/QLO---Quantum-Langevin-Optimisation",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
