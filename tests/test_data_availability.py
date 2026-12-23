@@ -49,3 +49,11 @@ def test_every_figure_and_table_source_is_tracked_not_ignored():
                                  check=True).stdout.splitlines())
     untracked = sorted(_paper_sources() - tracked)
     assert not untracked, f"would not be public on publication: {untracked}"
+
+
+def test_archive_doi_matches_everywhere():
+    """The statement, CITATION.cff and README cite the same Zenodo DOI."""
+    doi = re.search(r"10\.5281/zenodo\.\d+", STATEMENT.read_text(encoding="utf-8")).group(0)
+    cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert f"doi: {doi}" in cff
+    assert f"https://doi.org/{doi}" in (ROOT / "README.md").read_text(encoding="utf-8")
