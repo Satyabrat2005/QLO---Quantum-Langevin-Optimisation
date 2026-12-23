@@ -5,8 +5,15 @@ type: software
 authors:
   - family-names: Sahu
     given-names: Satyabrat
+    affiliation: "Department of Electronics and Communication, GGSIPU, New Delhi, India"
+    orcid: "https://orcid.org/0009-0004-8002-0999"
   - family-names: Jain
     given-names: Dhruv
+    affiliation: "Emerson High School, Frisco, TX, USA"
+  - family-names: Sharma
+    given-names: Shravan Kumar
+    affiliation: "Department of Chemistry and Biochemistry, University of Notre Dame, Notre Dame, IN, USA"
+    orcid: "https://orcid.org/0009-0007-6203-9460"
 repository-code: "https://github.com/Satyabrat2005/QLO---Quantum-Langevin-Optimisation"
 license: MIT
 keywords:
