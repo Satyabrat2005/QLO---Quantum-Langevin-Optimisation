@@ -20,6 +20,7 @@ In collaboration with **[Postquant Labs](https://postquant.xyz)**
 ![paper](https://img.shields.io/badge/paper-pre--submission-c77700?style=flat-square)
 ![sim](https://img.shields.io/badge/scope-classical_simulation-5a6577?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25547892.svg)](https://doi.org/10.5281/zenodo.25547892)
 
 </div>
 
@@ -202,6 +203,7 @@ backed by committed code, frozen configurations and tests.
 
 ## Cite
 
+The code and results are archived on Zenodo as release v1.0.0: [doi.org/10.5281/zenodo.25547892](https://doi.org/10.5281/zenodo.25547892).
 See [CITATION.cff](CITATION.cff), or use GitHub's "Cite this repository" button.
 
 ## License

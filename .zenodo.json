@@ -1,6 +1,7 @@
 {
   "upload_type": "software",
   "title": "QLO: code and results for \"Measurement cost of parameter shift gradients: Loschmidt echo versus SWAP test on barren plateaus\"",
+  "version": "v1.0.0",
   "creators": [
     {
       "name": "Sahu, Satyabrat",

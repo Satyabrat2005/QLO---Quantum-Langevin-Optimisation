@@ -15,6 +15,8 @@ authors:
     affiliation: "Department of Chemistry and Biochemistry, University of Notre Dame, Notre Dame, IN, USA"
     orcid: "https://orcid.org/0009-0007-6203-9460"
 repository-code: "https://github.com/Satyabrat2005/QLO---Quantum-Langevin-Optimisation"
+doi: 10.5281/zenodo.25547892
+version: v1.0.0
 license: MIT
 keywords:
   - variational quantum algorithms
